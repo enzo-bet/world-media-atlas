@@ -7,6 +7,7 @@ const MEDIA_TYPES = {
   web: { n: "Web videos, web series and memes", count: 757, min: 3, person: 0, f: ["Creator"] },
   videogame: { n: "Video games", count: 10264, min: 6, person: 0, f: ["Developer", "Publisher", "Platform", "Series"] },
   tabletop: { n: "Board, card and role-playing games", count: 1902, min: 2, person: 0, f: ["Designer", "Publisher"] },
+  album: { n: "Music albums", count: 6120, min: 12, person: 0, f: ["Artist", "Label"] },
   podcast: { n: "Podcasts", count: 34, min: 4, person: 0, f: ["Creator"] },
   radio: { n: "Radio shows", count: 236, min: 3, person: 0, f: ["Network", "Creator"] },
   youtuber: { n: "YouTubers", count: 13079, min: 8, person: 1, f: [] },
