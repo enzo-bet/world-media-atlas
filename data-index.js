@@ -15,5 +15,6 @@ const MEDIA_TYPES = {
   radio: { n: "Radio shows", count: 236, min: 3, person: 0, f: ["Network", "Creator"] },
   youtuber: { n: "YouTubers", count: 16270, min: 6, person: 1, f: [] },
   streamer: { n: "Twitch streamers", count: 904, min: 3, person: 1, f: [] },
-  website: { n: "Websites and apps", count: 454, min: 20, person: 0, f: ["Owner", "Developer"] }
+  website: { n: "Websites and apps", count: 454, min: 20, person: 0, f: ["Owner", "Developer"] },
+  character: { n: "Fictional characters", count: 3612, min: 8, person: 0, f: ["Creator", "Appears in", "Franchise", "Universe"] }
 };

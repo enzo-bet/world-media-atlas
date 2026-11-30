@@ -9,9 +9,10 @@
     film: ["Movies", "🎬", "#ff5d73", "Watch"], tv: ["TV series", "📺", "#5ee0d0", "Watch"], stage: ["Stage", "🎭", "#e9a6ff", "Watch"], web: ["Web videos", "🎞️", "#4fb6ff", "Watch"],
     videogame: ["Video games", "🎮", "#9b6bff", "Play"], tabletop: ["Board games", "🎲", "#46e08a", "Play"],
     album: ["Albums", "💿", "#ffd166", "Listen"], song: ["Songs", "🎵", "#ff9f6b", "Listen"], podcast: ["Podcasts", "🎙️", "#c9a7ff", "Listen"], radio: ["Radio", "📻", "#8fd3ff", "Listen"],
-    youtuber: ["YouTube", "▶️", "#ff4040", "Online"], streamer: ["Twitch", "🟣", "#a970ff", "Online"], website: ["Websites", "🌐", "#5ee0a0", "Online"]
+    youtuber: ["YouTube", "▶️", "#ff4040", "Online"], streamer: ["Twitch", "🟣", "#a970ff", "Online"], website: ["Websites", "🌐", "#5ee0a0", "Online"],
+    character: ["Characters", "🦸", "#ffcf5c", "Characters"]
   };
-  const GROUPS = ["Read", "Watch", "Play", "Listen", "Online"];
+  const GROUPS = ["Read", "Watch", "Play", "Listen", "Online", "Characters"];
   const commons = (f, w) => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=" + (w || 360);
   const fmtN = n => n >= 1e9 ? (n / 1e9).toFixed(1).replace(/\.0$/, "") + "B" : n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(n);
   const yearTxt = y => y < 0 ? -y + " BC" : String(y);
@@ -28,6 +29,7 @@
     if (k === "book" || k === "comic") L.push([id ? "https://www.goodreads.com/book/show/" + encodeURIComponent(id) : "https://www.goodreads.com/search?q=" + q, "📗 Goodreads"]);
     if (k === "youtuber" && id) L.push(["https://www.youtube.com/channel/" + encodeURIComponent(id), "▶️ Channel"]);
     if (k === "streamer" && id) L.push(["https://www.twitch.tv/" + encodeURIComponent(id), "🟣 Twitch"]);
+    if (k === "character") L.push(["https://www.fandom.com/?s=" + q, "🧭 Fandom wikis"]);
     if (["album", "song", "web", "podcast", "radio", "stage"].includes(k)) L.push(["https://www.youtube.com/results?search_query=" + encodeURIComponent(x[0] + " " + first(x[10])), "▶️ YouTube"]);
     return L.map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("");
   }
@@ -73,7 +75,7 @@
   document.body.insertAdjacentHTML("beforeend", `<footer class="site"><div class="fgrid">
     <div><a class="logo" href="index.html"><img src="logo.svg" alt="" width="40" height="40"> WORLD MEDIA <b>ATLAS</b></a><p>A free guide to the world's best-known books, films, series, games, music, creators and more.</p></div>
     ${GROUPS.slice(0, 3).map(g => `<div><h4>${g}</h4>${Object.entries(KINDS).filter(([, v]) => v[3] === g).map(([k, v]) => `<a href="browse.html?kind=${k}">${v[0]}</a>`).join("")}</div>`).join("")}
-    <div><h4>Listen and online</h4>${Object.entries(KINDS).filter(([, v]) => v[3] === "Listen" || v[3] === "Online").map(([k, v]) => `<a href="browse.html?kind=${k}">${v[0]}</a>`).join("")}</div>
+    <div><h4>Listen, online and characters</h4>${Object.entries(KINDS).filter(([, v]) => v[3] === "Listen" || v[3] === "Online" || v[3] === "Characters").map(([k, v]) => `<a href="browse.html?kind=${k}">${v[0]}</a>`).join("")}</div>
     <div><h4>Site</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="https://www.worldmoneyatlas.com" target="_blank" rel="noopener">World Money Atlas</a><a href="https://world-car-atlas.vercel.app" target="_blank" rel="noopener">World Car Atlas</a></div></div>
     <p class="legal">Lists and facts from Wikidata (CC0). Pictures from Wikimedia Commons under their authors' free licences. Titles, names and trademarks belong to their owners; this site only describes them and links to more information.</p></footer>`);
 })();
