@@ -1,49 +1,79 @@
-/* World Media Atlas: shared helpers, header, footer and the card used on every page */
+/* World Media Atlas: shared helpers, header, footer, cards and the detail window */
 (function () {
   "use strict";
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
   const hue = s => { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) % 360; return h; };
-  // kind id -> [nav label, icon, colour, page title]
+  // kind -> [short name, icon, colour, group]
   const KINDS = {
-    book: ["Books", "📚", "#ffb36b"], comic: ["Comics", "💥", "#ff5fa2"], film: ["Movies", "🎬", "#ff5d73"], tv: ["TV series", "📺", "#5ee0d0"],
-    videogame: ["Video games", "🎮", "#9b6bff"], tabletop: ["Board games", "🎲", "#46e08a"], youtuber: ["YouTube", "▶️", "#ff4040"],
-    streamer: ["Twitch", "🟣", "#a970ff"], web: ["Web videos", "🌐", "#4fb6ff"], podcast: ["Podcasts", "🎙️", "#ffd166"]
+    book: ["Books", "📚", "#ffb36b", "Read"], comic: ["Comics", "💥", "#ff5fa2", "Read"], press: ["Press", "📰", "#d9d4c4", "Read"],
+    film: ["Movies", "🎬", "#ff5d73", "Watch"], tv: ["TV series", "📺", "#5ee0d0", "Watch"], stage: ["Stage", "🎭", "#e9a6ff", "Watch"], web: ["Web videos", "🎞️", "#4fb6ff", "Watch"],
+    videogame: ["Video games", "🎮", "#9b6bff", "Play"], tabletop: ["Board games", "🎲", "#46e08a", "Play"],
+    album: ["Albums", "💿", "#ffd166", "Listen"], song: ["Songs", "🎵", "#ff9f6b", "Listen"], podcast: ["Podcasts", "🎙️", "#c9a7ff", "Listen"], radio: ["Radio", "📻", "#8fd3ff", "Listen"],
+    youtuber: ["YouTube", "▶️", "#ff4040", "Online"], streamer: ["Twitch", "🟣", "#a970ff", "Online"], website: ["Websites", "🌐", "#5ee0a0", "Online"]
   };
+  const GROUPS = ["Read", "Watch", "Play", "Listen", "Online"];
   const commons = (f, w) => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=" + (w || 360);
   const fmtN = n => n >= 1e9 ? (n / 1e9).toFixed(1).replace(/\.0$/, "") + "B" : n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(n);
-  // [title, qid, by, country, genre, year, picture, enwiki, languages, extra id, followers]
+  const yearTxt = y => y < 0 ? -y + " BC" : String(y);
+  // item: [title, qid, year, picture, enwiki, languages, extra id, followers, country, genre, field1, field2, ...]
+  const wikiUrl = x => x[4] ? "https://en.wikipedia.org/wiki/" + encodeURIComponent(x[4].replace(/ /g, "_")) : "https://www.wikidata.org/wiki/Q" + x[1];
+  const first = s => (s || "").split("|")[0];
   function links(k, x) {
-    const L = [[x[7] ? "https://en.wikipedia.org/wiki/" + encodeURIComponent(x[7].replace(/ /g, "_")) : "https://www.wikidata.org/wiki/Q" + x[1], x[7] ? "📖 Wikipedia" : "🗂️ Wikidata"]];
-    const id = x[9], q = encodeURIComponent(x[0]);
+    const L = [[wikiUrl(x), x[4] ? "📖 Wikipedia" : "🗂️ Wikidata"], ["https://www.wikidata.org/wiki/Q" + x[1], "🗂️ Wikidata"]];
+    if (!x[4]) L.pop();
+    const id = x[6], q = encodeURIComponent(x[0]);
     if (k === "film" || k === "tv") L.push([id ? "https://www.imdb.com/title/" + encodeURIComponent(id) + "/" : "https://www.imdb.com/find/?q=" + q, "🎞️ IMDb"]);
     if (k === "videogame") L.push([id ? "https://store.steampowered.com/app/" + encodeURIComponent(id) : "https://store.steampowered.com/search/?term=" + q, "🕹️ Steam"]);
     if (k === "tabletop") L.push([id ? "https://boardgamegeek.com/boardgame/" + encodeURIComponent(id) : "https://boardgamegeek.com/geeksearch.php?action=search&objecttype=boardgame&q=" + q, "🎲 BoardGameGeek"]);
     if (k === "book" || k === "comic") L.push([id ? "https://www.goodreads.com/book/show/" + encodeURIComponent(id) : "https://www.goodreads.com/search?q=" + q, "📗 Goodreads"]);
     if (k === "youtuber" && id) L.push(["https://www.youtube.com/channel/" + encodeURIComponent(id), "▶️ Channel"]);
     if (k === "streamer" && id) L.push(["https://www.twitch.tv/" + encodeURIComponent(id), "🟣 Twitch"]);
-    if (k === "web" || k === "podcast") L.push(["https://www.youtube.com/results?search_query=" + q, "▶️ Watch"]);
+    if (["album", "song", "web", "podcast", "radio", "stage"].includes(k)) L.push(["https://www.youtube.com/results?search_query=" + encodeURIComponent(x[0] + " " + first(x[10])), "▶️ YouTube"]);
     return L.map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("");
   }
+  const T = () => (typeof MEDIA_TYPES !== "undefined" ? MEDIA_TYPES : {});
   function card(k, x, rank) {
-    const person = k === "youtuber" || k === "streamer", K = KINDS[k];
-    const pic = x[6] ? `<img src="${commons(x[6])}" alt="${esc(x[0])}" loading="lazy" decoding="async" referrerpolicy="no-referrer" title="Picture: ${esc(x[6])} (Wikimedia Commons)" onerror="this.remove()">` : "";
-    const meta = [x[2], x[3], person && x[10] ? fmtN(x[10]) + " followers" : x[4]].filter(Boolean).map(esc).join(" · ");
-    return `<article class="card${person ? " person" : ""}${k === "web" || k === "podcast" ? " wide" : ""}">
-      <a class="pic" href="${x[7] ? "https://en.wikipedia.org/wiki/" + encodeURIComponent(x[7].replace(/ /g, "_")) : "https://www.wikidata.org/wiki/Q" + x[1]}" target="_blank" rel="noopener">
-        <span class="cover" style="--h:${hue(x[0])}"><span>${K[1]}</span><b>${esc(x[0])}</b><small>${esc(x[2] || K[0])}</small></span>${pic}
-        ${rank ? `<span class="rank">#${rank}</span>` : ""}${x[5] ? `<span class="yr">${x[5] < 0 ? -x[5] + " BC" : x[5]}</span>` : ""}</a>
-      <div class="body"><h3>${esc(x[0])}</h3><p class="meta">${meta || "&nbsp;"}</p><div class="links">${links(k, x)}</div></div></article>`;
+    const K = KINDS[k], info = T()[k] || {}, person = info.person;
+    const by = first(x[10]) || (person ? first(x[9]) : "");
+    const pic = x[3] ? `<img src="${commons(x[3])}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+    const meta = [by, first(x[8]), person && x[7] ? fmtN(x[7]) + " followers" : first(x[9])].filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 2).map(esc).join(" · ");
+    return `<article class="card k-${k}${person ? " person" : ""}" data-k="${k}" data-q="${x[1]}" tabindex="0" role="button" aria-label="${esc(x[0])}: more details">
+      <div class="pic"><span class="cover" style="--h:${hue(x[0])}"><span>${K[1]}</span><b>${esc(x[0])}</b><small>${esc(by || K[0])}</small></span>${pic}
+        ${rank ? `<span class="rank">#${rank}</span>` : ""}${x[2] ? `<span class="yr">${yearTxt(x[2])}</span>` : ""}</div>
+      <div class="body"><h3>${esc(x[0])}</h3><p class="meta">${meta || "&nbsp;"}</p></div></article>`;
   }
-  window.MA = { esc, hue, KINDS, card, commons, fmtN };
+  // detail window: every field as a clickable chip that opens the browse page filtered by it
+  function detail(k, x) {
+    const info = T()[k] || { f: [] }, K = KINDS[k];
+    const chips = (label, val, field) => val ? `<div class="drow"><span>${esc(label)}</span><div>${val.split("|").map(v => `<a class="dchip" href="browse.html?kind=${k}&by=${encodeURIComponent(field)}&v=${encodeURIComponent(v)}">${esc(v)}</a>`).join("")}</div></div>` : "";
+    const rows = (info.f || []).map((f, i) => chips(f, x[10 + i], f)).join("") + chips(info.person ? "Known for" : "Genre", x[9], "Genre") + chips("Country", x[8], "Country") +
+      (x[2] ? `<div class="drow"><span>${info.person ? "" : "Year"}</span><div><a class="dchip" href="browse.html?kind=${k}&by=Decade&v=${Math.floor(x[2] / 10) * 10}">${yearTxt(x[2])}</a></div></div>` : "") +
+      (x[7] ? `<div class="drow"><span>Social followers</span><div><b>${fmtN(x[7])}</b></div></div>` : "") +
+      `<div class="drow"><span>Fame</span><div>Wikipedia articles in <b>${x[5]}</b> languages</div></div>`;
+    let m = document.getElementById("dmodal");
+    if (!m) { document.body.insertAdjacentHTML("beforeend", `<div id="dmodal" class="dmodal" hidden role="dialog" aria-modal="true"><div class="dpanel"><button type="button" class="dclose" aria-label="Close">×</button><div id="dbody"></div></div></div>`); m = document.getElementById("dmodal");
+      m.addEventListener("click", e => { if (e.target === m || e.target.closest(".dclose")) close(); }); document.addEventListener("keydown", e => { if (e.key === "Escape" && !m.hidden) close(); }); }
+    document.getElementById("dbody").innerHTML = `<div class="dgrid"><div class="dpic"><span class="cover" style="--h:${hue(x[0])}"><span>${K[1]}</span><b>${esc(x[0])}</b></span>${x[3] ? `<img src="${commons(x[3], 640)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</div>
+      <div><p class="kicker">${K[1]} ${esc(info.n || K[0])}</p><h2>${esc(x[0])}</h2>${rows}<div class="links">${links(k, x)}</div>
+      ${x[3] ? `<p class="muted" style="font-size:11.5px;margin-top:10px">Picture: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x[3])}" target="_blank" rel="noopener">${esc(x[3])}</a> (Wikimedia Commons, free licence)</p>` : ""}
+      <p class="muted" style="font-size:11.5px">Facts from <a href="https://www.wikidata.org/wiki/Q${x[1]}" target="_blank" rel="noopener">Wikidata Q${x[1]}</a>; check the Wikipedia article for sources.</p></div></div>`;
+    m.hidden = false; document.body.classList.add("modal-open");
+    function close() { m.hidden = true; document.body.classList.remove("modal-open"); }
+  }
+  // clicking any card opens its detail window
+  document.addEventListener("click", e => { const c = e.target.closest(".card[data-q]"); if (!c || e.target.closest("a")) return; const k = c.dataset.k, x = ((window.MEDIA || {})[k] || []).find(i => String(i[1]) === c.dataset.q); if (x) detail(k, x); });
+  document.addEventListener("keydown", e => { if (e.key !== "Enter") return; const c = e.target.closest && e.target.closest(".card[data-q]"); if (c) c.click(); });
+  window.MA = { esc, hue, KINDS, GROUPS, card, detail, commons, fmtN, first, yearTxt };
 
   const page = document.body.dataset.page;
-  const nav = [["index.html", "home", "Home"], ...Object.entries(KINDS).map(([k, v]) => ["browse.html?kind=" + k, k, v[0]]), ["about.html", "about", "About"]];
   document.body.insertAdjacentHTML("afterbegin", `<header class="site"><a class="logo" href="index.html"><img src="logo.svg" alt="" width="40" height="40"> WORLD MEDIA <b>ATLAS</b></a>
-    <nav>${nav.map(([h, k, t]) => `<a class="nav-link${k === page ? " on" : ""}" href="${h}">${t}</a>`).join("")}</nav></header>`);
+    <nav>${["Home", ...GROUPS].map(g => g === "Home" ? `<a class="nav-link${page === "home" ? " on" : ""}" href="index.html">Home</a>` :
+      `<span class="nav-g"><a class="nav-link${KINDS[page] && KINDS[page][3] === g ? " on" : ""}" href="index.html#g-${g}">${g}</a><span class="nav-menu">${Object.entries(KINDS).filter(([, v]) => v[3] === g).map(([k, v]) => `<a href="browse.html?kind=${k}">${v[1]} ${v[0]}</a>`).join("")}</span></span>`).join("")}
+      <a class="nav-link${page === "about" ? " on" : ""}" href="about.html">About</a></nav></header>`);
   document.body.insertAdjacentHTML("beforeend", `<footer class="site"><div class="fgrid">
-    <div><a class="logo" href="index.html"><img src="logo.svg" alt="" width="40" height="40"> WORLD MEDIA <b>ATLAS</b></a><p>A free guide to the world's best-known books, movies, TV series, games, online creators and more.</p></div>
-    <div><h4>Read and watch</h4><a href="browse.html?kind=book">Books</a><a href="browse.html?kind=comic">Comics and manga</a><a href="browse.html?kind=film">Movies</a><a href="browse.html?kind=tv">TV series</a></div>
-    <div><h4>Play and stream</h4><a href="browse.html?kind=videogame">Video games</a><a href="browse.html?kind=tabletop">Board games</a><a href="browse.html?kind=youtuber">YouTube</a><a href="browse.html?kind=streamer">Twitch</a><a href="browse.html?kind=web">Web videos</a><a href="browse.html?kind=podcast">Podcasts</a></div>
+    <div><a class="logo" href="index.html"><img src="logo.svg" alt="" width="40" height="40"> WORLD MEDIA <b>ATLAS</b></a><p>A free guide to the world's best-known books, films, series, games, music, creators and more.</p></div>
+    ${GROUPS.slice(0, 3).map(g => `<div><h4>${g}</h4>${Object.entries(KINDS).filter(([, v]) => v[3] === g).map(([k, v]) => `<a href="browse.html?kind=${k}">${v[0]}</a>`).join("")}</div>`).join("")}
+    <div><h4>Listen and online</h4>${Object.entries(KINDS).filter(([, v]) => v[3] === "Listen" || v[3] === "Online").map(([k, v]) => `<a href="browse.html?kind=${k}">${v[0]}</a>`).join("")}</div>
     <div><h4>Site</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="https://www.worldmoneyatlas.com" target="_blank" rel="noopener">World Money Atlas</a><a href="https://world-car-atlas.vercel.app" target="_blank" rel="noopener">World Car Atlas</a></div></div>
-    <p class="legal">Lists from Wikidata (CC0). Pictures from Wikimedia Commons under their authors' free licences. Titles, names and trademarks belong to their owners; this site only describes them and links to more information.</p></footer>`);
+    <p class="legal">Lists and facts from Wikidata (CC0). Pictures from Wikimedia Commons under their authors' free licences. Titles, names and trademarks belong to their owners; this site only describes them and links to more information.</p></footer>`);
 })();

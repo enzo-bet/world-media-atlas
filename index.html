@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>World Media Atlas · Books, movies, TV, games and online video</title>
-<meta name="description" content="A free guide to the world's best-known books, comics, movies, TV series, video games, board games, YouTubers, Twitch streamers, web videos and podcasts.">
+<title>World Media Atlas · Books, movies, TV, games, music and online video</title>
+<meta name="description" content="A free guide to the world's best-known books, comics, movies, TV series, video games, board games, music, stage shows, the press, radio, YouTubers, Twitch streamers, websites, web videos and podcasts.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -12,15 +12,15 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
 </head>
 <body data-page="home">
+<div class="mosaic" id="mosaic" aria-hidden="true"></div>
 <main>
-  <section class="hero">
+  <section class="hero home-hero">
     <p class="kicker">Explore</p>
-    <h1>Every story, game and <span class="grad">screen</span></h1>
-    <p class="lead">The world's best-known books, comics, movies, TV series, video games, board games, YouTubers, Twitch streamers, web videos and podcasts, with pictures and links to read, watch or play.</p>
+    <h1>Every story, game, song and <span class="grad">screen</span></h1>
+    <p class="lead" id="lead"></p>
     <div class="stats" id="stats"></div>
   </section>
-  <nav class="kinds" id="kinds" aria-label="Kinds of media"></nav>
-  <div id="rows"></div>
+  <div id="groups"></div>
 </main>
 <script src="data-index.js"></script>
 <script src="common.js"></script>
@@ -28,16 +28,30 @@
 <script>
 (function () {
   "use strict";
-  const { KINDS, card, esc } = MA, $ = s => document.querySelector(s);
+  const { KINDS, GROUPS, card, esc, commons } = MA, $ = s => document.querySelector(s);
   const kinds = Object.keys(KINDS).filter(k => MEDIA_TYPES[k]);
   const total = kinds.reduce((s, k) => s + MEDIA_TYPES[k].count, 0);
   $("#stats").innerHTML = `<div><b>${total.toLocaleString("en")}</b><span>titles and creators</span></div><div><b>${kinds.length}</b><span>kinds of media</span></div>` +
-    ["film", "book", "videogame"].filter(k => MEDIA_TYPES[k]).map(k => `<div><b>${MEDIA_TYPES[k].count.toLocaleString("en")}</b><span>${esc(MEDIA_TYPES[k].n.toLowerCase())}</span></div>`).join("");
-  $("#kinds").innerHTML = kinds.map(k => `<a href="browse.html?kind=${k}" style="--c:${KINDS[k][2]}"><span>${KINDS[k][1]}</span><b>${esc(MEDIA_TYPES[k].n)}</b><small>${MEDIA_TYPES[k].count.toLocaleString("en")} on the site</small></a>`).join("");
-  // a row of the 12 best known of each kind, loaded one after another
-  $("#rows").innerHTML = kinds.map(k => `<section><div class="rowh"><h2>${KINDS[k][1]} Best-known ${esc(MEDIA_TYPES[k].n.toLowerCase())}</h2><a href="browse.html?kind=${k}">See all ${MEDIA_TYPES[k].count.toLocaleString("en")} →</a></div><div class="row" id="row-${k}"><p class="muted">Loading…</p></div></section>`).join("");
+    ["film", "videogame", "album"].filter(k => MEDIA_TYPES[k]).map(k => `<div><b>${MEDIA_TYPES[k].count.toLocaleString("en")}</b><span>${esc(MEDIA_TYPES[k].n.toLowerCase())}</span></div>`).join("");
+  const names = kinds.map(k => MEDIA_TYPES[k].n.toLowerCase());
+  $("#lead").textContent = "The world's best-known " + names.slice(0, -1).join(", ") + " and " + names[names.length - 1] + ". Browse them by creator, studio, platform, genre, country and decade.";
+  const blurb = {}; GROUPS.forEach(g => { const n = kinds.filter(k => KINDS[k][3] === g).map(k => MEDIA_TYPES[k].n); blurb[g] = n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n[n.length - 1].toLowerCase() : (n[0] || ""); });
+  $("#groups").innerHTML = GROUPS.map(g => {
+    const ks = kinds.filter(k => KINDS[k][3] === g); if (!ks.length) return "";
+    return `<section class="hgroup" id="g-${g}"><div class="hgh"><h2>${g}</h2><p class="muted">${blurb[g]}</p></div>
+      <nav class="kinds">${ks.map(k => `<a href="browse.html?kind=${k}" style="--c:${KINDS[k][2]}"><span>${KINDS[k][1]}</span><b>${esc(MEDIA_TYPES[k].n)}</b><small>${MEDIA_TYPES[k].count.toLocaleString("en")} on the site${(MEDIA_TYPES[k].f || []).length ? " · by " + MEDIA_TYPES[k].f.slice(0, 2).map(f => f.toLowerCase()).join(", ") : ""}</small></a>`).join("")}</nav>
+      ${ks.map(k => `<div class="rowh"><h3>${KINDS[k][1]} Best-known ${esc(MEDIA_TYPES[k].n.toLowerCase())}</h3><a href="browse.html?kind=${k}">See all →</a></div><div class="row" id="row-${k}"><p class="muted">Loading…</p></div>`).join("")}</section>`;
+  }).join("");
   const load = k => new Promise(ok => { const s = document.createElement("script"); s.src = "data-" + k + ".js"; s.onload = ok; s.onerror = ok; document.head.appendChild(s); });
-  (async () => { for (const k of kinds) { await load(k); const list = (window.MEDIA || {})[k] || []; document.getElementById("row-" + k).innerHTML = list.slice(0, 12).map((x, i) => card(k, x, i + 1)).join(""); } })();
+  const pics = [];
+  (async () => {
+    for (const k of kinds) {
+      await load(k); const list = (window.MEDIA || {})[k] || [];
+      document.getElementById("row-" + k).innerHTML = list.slice(0, 14).map((x, i) => card(k, x, i + 1)).join("");
+      list.filter(x => x[3]).slice(0, 4).forEach(x => pics.push(x[3]));
+      if (pics.length >= 12 && !$("#mosaic").children.length) $("#mosaic").innerHTML = pics.slice(0, 24).map(p => `<img src="${commons(p, 240)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`).join("");
+    }
+  })();
 })();
 </script>
 </body>
