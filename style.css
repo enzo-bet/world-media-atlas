@@ -63,7 +63,7 @@ input[type=search] { flex: 1 1 240px; } input[type=search]:focus, select:focus {
 .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,.4); }
 .pic { position: relative; display: block; aspect-ratio: 2 / 3; background: #15131f; overflow: hidden; }
 .person .pic, .wide .pic { aspect-ratio: 1 / 1; }
-.pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.pic img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
 .card:hover .pic img { transform: scale(1.05); }
 .cover { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 38px 14px 14px; color: #fff;
   background: linear-gradient(160deg, hsl(var(--h) 60% 38%), hsl(calc(var(--h) + 50) 65% 18%)); }
@@ -122,7 +122,7 @@ body.modal-open { overflow: hidden; }
 /* poster cards */
 .card { cursor: pointer; position: relative; }
 .card:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
-.card .pic::after { content: ""; position: absolute; inset: 60% 0 0; background: linear-gradient(180deg, transparent, rgba(8,7,14,.75)); pointer-events: none; }
+.card .pic::after { content: ""; position: absolute; z-index: 1; inset: 60% 0 0; background: linear-gradient(180deg, transparent, rgba(8,7,14,.75)); pointer-events: none; }
 .card .body h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .k-album .pic, .k-song .pic, .k-podcast .pic, .k-radio .pic, .k-website .pic, .k-web .pic, .k-press .pic { aspect-ratio: 1 / 1; }
 /* detail window */
