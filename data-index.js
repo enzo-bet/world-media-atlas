@@ -8,7 +8,7 @@ const MEDIA_TYPES = {
   stage: { n: "Musicals, plays, operas and ballets", count: 1757, min: 6, person: 0, f: ["Writer", "Composer"] },
   web: { n: "Web videos, web series and memes", count: 1159, min: 2, person: 0, f: ["Creator", "Platform"] },
   videogame: { n: "Video games", count: 17069, min: 4, person: 0, f: ["Developer", "Publisher", "Platform", "Series"] },
-  tabletop: { n: "Board, card and role-playing games", count: 1902, min: 2, person: 0, f: ["Designer", "Publisher"] },
+  tabletop: { n: "Board, card and role-playing games", count: 4795, min: 1, person: 0, f: ["Designer", "Publisher"] },
   album: { n: "Music albums", count: 6120, min: 12, person: 0, f: ["Artist", "Label"] },
   song: { n: "Songs", count: 1836, min: 15, person: 0, f: ["Artist", "Label", "Album"] },
   podcast: { n: "Podcasts", count: 247, min: 2, person: 0, f: ["Host", "Network"] },
