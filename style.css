@@ -228,3 +228,6 @@ header.site .logo { order: 1; } header.site nav { order: 2; } header.site .surpr
 @media (max-width: 600px) { .qpair { grid-template-columns: 1fr 1fr; } .qvs { display: none; } }
 
 @media (max-width: 900px) { .discover { grid-template-columns: 1fr 1fr; } }
+
+.pby { position: absolute; left: 8px; bottom: 8px; z-index: 2; font: 700 10.5px var(--sans); color: #fff; background: rgba(0,0,0,.6); padding: 3px 8px; border-radius: 999px; backdrop-filter: blur(6px); }
+

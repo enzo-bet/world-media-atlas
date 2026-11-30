@@ -13,7 +13,10 @@
     character: ["Characters", "🦸", "#ffcf5c", "Characters"]
   };
   const GROUPS = ["Read", "Watch", "Play", "Listen", "Online", "Characters"];
-  const commons = (f, w) => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=" + (w || 360);
+  const commons = (f, w) => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(String(f).replace(/^~/, "")) + "?width=" + (w || 360);
+  // a picture starting with "~" shows the creator (artist, author, director...), not the title itself
+  const BYWHO = { album: "Artist", song: "Artist", book: "Author", comic: "Author", film: "Director", tv: "Creator", stage: "Composer or writer", tabletop: "Designer", videogame: "Developer or publisher", character: "Actor or creator", press: "Publisher", podcast: "Host", radio: "Network", website: "Owner", web: "Creator" };
+  const isBy = f => typeof f === "string" && f[0] === "~";
   const fmtN = n => n >= 1e9 ? (n / 1e9).toFixed(1).replace(/\.0$/, "") + "B" : n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(n);
   const yearTxt = y => y < 0 ? -y + " BC" : String(y);
   // item: [title, qid, year, picture, enwiki, languages, extra id, followers, country, genre, field1, field2, ...]
@@ -41,7 +44,7 @@
     const meta = [by, first(x[8]), person && x[7] ? fmtN(x[7]) + " followers" : first(x[9])].filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 2).map(esc).join(" · ");
     return `<article class="card k-${k}${person ? " person" : ""}" data-k="${k}" data-q="${x[1]}" tabindex="0" role="button" aria-label="${esc(x[0])}: more details">
       <div class="pic"><span class="cover" style="--h:${hue(x[0])}"><span>${K[1]}</span><b>${esc(x[0])}</b><small>${esc(by || K[0])}</small></span>${pic}
-        ${rank ? `<span class="rank">#${rank}</span>` : ""}${x[2] ? `<span class="yr">${yearTxt(x[2])}</span>` : ""}</div>
+        ${isBy(x[3]) ? `<span class="pby">👤 ${BYWHO[k] || "Creator"}</span>` : ""}${rank ? `<span class="rank">#${rank}</span>` : ""}${x[2] ? `<span class="yr">${yearTxt(x[2])}</span>` : ""}</div>
       <div class="body"><h3>${esc(x[0])}</h3><p class="meta">${meta || "&nbsp;"}</p></div></article>`;
   }
   // detail window: every field as a clickable chip that opens the browse page filtered by it
@@ -57,7 +60,7 @@
       m.addEventListener("click", e => { if (e.target === m || e.target.closest(".dclose")) close(); }); document.addEventListener("keydown", e => { if (e.key === "Escape" && !m.hidden) close(); }); }
     document.getElementById("dbody").innerHTML = `<div class="dgrid"><div class="dpic"><span class="cover" style="--h:${hue(x[0])}"><span>${K[1]}</span><b>${esc(x[0])}</b></span>${x[3] ? `<img src="${commons(x[3], 640)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</div>
       <div><p class="kicker">${K[1]} ${esc(info.n || K[0])}</p><h2>${esc(x[0])}</h2>${rows}<div class="links">${links(k, x)}</div>
-      ${x[3] ? `<p class="muted" style="font-size:11.5px;margin-top:10px">Picture: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x[3])}" target="_blank" rel="noopener">${esc(x[3])}</a> (Wikimedia Commons, free licence)</p>` : ""}
+      ${x[3] ? `<p class="muted" style="font-size:11.5px;margin-top:10px">${isBy(x[3]) ? `<b>Picture of the ${(BYWHO[k] || "creator").toLowerCase()}, not of this title.</b> ` : ""}Picture: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x[3].replace(/^~/, ""))}" target="_blank" rel="noopener">${esc(x[3].replace(/^~/, ""))}</a> (Wikimedia Commons, free licence)</p>` : ""}
       <p class="muted" style="font-size:11.5px">Facts from <a href="https://www.wikidata.org/wiki/Q${x[1]}" target="_blank" rel="noopener">Wikidata Q${x[1]}</a>; check the Wikipedia article for sources.</p></div></div>`;
     m.hidden = false; document.body.classList.add("modal-open");
     function close() { m.hidden = true; document.body.classList.remove("modal-open"); }
