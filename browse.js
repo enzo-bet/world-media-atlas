@@ -11,7 +11,7 @@
     videogame: "Video games and game series, from arcade classics to today's hits.", tabletop: "Board games, card games, tabletop role-playing and miniature war games.",
     album: "Studio, live and compilation albums.", song: "Songs and singles.", stage: "Musicals, plays, operas and ballets.", press: "Newspapers and magazines.",
     radio: "Radio shows and programmes.", website: "Websites, apps, online services and social networks.", youtuber: "People known for their YouTube channels.",
-    streamer: "People known for streaming on Twitch.", web: "Viral videos, web series and Internet memes.", podcast: "Podcasts."
+    streamer: "People known for streaming on Twitch.", web: "Viral videos, web series and Internet memes.", podcast: "Podcasts.", singer: "Singers, rappers, songwriters, composers and other musicians. Decades are birth decades.", band: "Bands and musical groups.", actor: "Film and television actors. Decades are birth decades.", director: "Film directors. Decades are birth decades.", writer: "Novelists, poets and playwrights. Decades are birth decades.", comicartist: "Comic artists, cartoonists and mangaka.", gamedesigner: "Video game and board game designers.", painter: "Painters, sculptors and other artists. Decades are birth decades.", painting: "Famous paintings, with the artist and the museum that holds them.", sculpture: "Famous sculptures, statues and monuments."
   };
   document.body.dataset.page = kind;
   document.title = T.n + " · World Media Atlas";

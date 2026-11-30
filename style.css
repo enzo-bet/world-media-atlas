@@ -231,3 +231,7 @@ header.site .logo { order: 1; } header.site nav { order: 2; } header.site .surpr
 
 .pby { position: absolute; left: 8px; bottom: 8px; z-index: 2; font: 700 10.5px var(--sans); color: #fff; background: rgba(0,0,0,.6); padding: 3px 8px; border-radius: 999px; backdrop-filter: blur(6px); }
 
+
+.k-singer, .k-band, .k-actor, .k-director, .k-writer, .k-comicartist, .k-gamedesigner, .k-painter { --kc: #ff9f6b; } .k-painting, .k-sculpture { --kc: #e9a6ff; }
+.k-painting .pic { aspect-ratio: 4 / 5; }
+

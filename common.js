@@ -10,9 +10,12 @@
     videogame: ["Video games", "🎮", "#9b6bff", "Play"], tabletop: ["Board games", "🎲", "#46e08a", "Play"],
     album: ["Albums", "💿", "#ffd166", "Listen"], song: ["Songs", "🎵", "#ff9f6b", "Listen"], podcast: ["Podcasts", "🎙️", "#c9a7ff", "Listen"], radio: ["Radio", "📻", "#8fd3ff", "Listen"],
     youtuber: ["YouTube", "▶️", "#ff4040", "Online"], streamer: ["Twitch", "🟣", "#a970ff", "Online"], website: ["Websites", "🌐", "#5ee0a0", "Online"],
-    character: ["Characters", "🦸", "#ffcf5c", "Characters"]
+    character: ["Characters", "🦸", "#ffcf5c", "People"],
+    singer: ["Singers and musicians", "🎤", "#ff9f6b", "People"], band: ["Bands", "🎸", "#ffd166", "People"], actor: ["Actors", "🎭", "#ff5d73", "People"], director: ["Film directors", "🎬", "#ff7a8a", "People"],
+    writer: ["Writers", "✒️", "#ffb36b", "People"], comicartist: ["Comic artists", "🖍️", "#ff5fa2", "People"], gamedesigner: ["Game designers", "🕹️", "#9b6bff", "People"], painter: ["Painters and artists", "🧑‍🎨", "#e9a6ff", "People"],
+    painting: ["Paintings", "🖼️", "#e9a6ff", "Art"], sculpture: ["Sculptures", "🗿", "#cfc6b0", "Art"]
   };
-  const GROUPS = ["Read", "Watch", "Play", "Listen", "Online", "Characters"];
+  const GROUPS = ["Read", "Watch", "Play", "Listen", "Online", "People", "Art"];
   const commons = (f, w) => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(String(f).replace(/^~/, "")) + "?width=" + (w || 360);
   // a picture starting with "~" shows the creator (artist, author, director...), not the title itself
   const BYWHO = { album: "Artist", song: "Artist", book: "Author", comic: "Author", film: "Director", tv: "Creator", stage: "Composer or writer", tabletop: "Designer", videogame: "Developer or publisher", character: "Actor or creator", press: "Publisher", podcast: "Host", radio: "Network", website: "Owner", web: "Creator" };
@@ -32,6 +35,11 @@
     if (k === "book" || k === "comic") L.push([id ? "https://www.goodreads.com/book/show/" + encodeURIComponent(id) : "https://www.goodreads.com/search?q=" + q, "📗 Goodreads"]);
     if (k === "youtuber" && id) L.push(["https://www.youtube.com/channel/" + encodeURIComponent(id), "▶️ Channel"]);
     if (k === "streamer" && id) L.push(["https://www.twitch.tv/" + encodeURIComponent(id), "🟣 Twitch"]);
+    if ((k === "actor" || k === "director") && id) L.push(["https://www.imdb.com/name/" + encodeURIComponent(id) + "/", "🎞️ IMDb"]);
+    if ((k === "singer" || k === "band") && id) L.push(["https://www.youtube.com/channel/" + encodeURIComponent(id), "▶️ YouTube channel"]);
+    if (k === "singer" || k === "band") L.push(["https://open.spotify.com/search/" + q, "🎧 Spotify"]);
+    if (k === "painting" || k === "sculpture" || k === "painter") L.push(["https://artsandculture.google.com/search?q=" + q, "🖼️ Google Arts & Culture"]);
+    if (k === "writer") L.push(["https://www.goodreads.com/search?q=" + q, "📗 Goodreads"]);
     if (k === "character") L.push(["https://www.fandom.com/?s=" + q, "🧭 Fandom wikis"]);
     if (["album", "song", "web", "podcast", "radio", "stage"].includes(k)) L.push(["https://www.youtube.com/results?search_query=" + encodeURIComponent(x[0] + " " + first(x[10])), "▶️ YouTube"]);
     return L.map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("");
@@ -94,7 +102,7 @@
   document.body.insertAdjacentHTML("beforeend", `<footer class="site"><div class="fgrid">
     <div><a class="logo" href="index.html"><img src="logo.svg" alt="" width="40" height="40"> WORLD MEDIA <b>ATLAS</b></a><p>A free guide to the world's best-known books, films, series, games, music, creators and more.</p></div>
     ${GROUPS.slice(0, 3).map(g => `<div><h4>${g}</h4>${Object.entries(KINDS).filter(([, v]) => v[3] === g).map(([k, v]) => `<a href="browse.html?kind=${k}">${v[0]}</a>`).join("")}</div>`).join("")}
-    <div><h4>Listen, online and characters</h4>${Object.entries(KINDS).filter(([, v]) => v[3] === "Listen" || v[3] === "Online" || v[3] === "Characters").map(([k, v]) => `<a href="browse.html?kind=${k}">${v[0]}</a>`).join("")}</div>
+    <div><h4>Listen, online, people and art</h4>${Object.entries(KINDS).filter(([, v]) => v[3] === "Listen" || v[3] === "Online" || v[3] === "People" || v[3] === "Art").map(([k, v]) => `<a href="browse.html?kind=${k}">${v[0]}</a>`).join("")}</div>
     <div><h4>Discover</h4><a href="awards.html">Awards and winners</a><a href="years.html">Year explorer</a><a href="quiz.html">Which came first? quiz</a><a href="#" data-surprise>Surprise me</a></div>
     <div><h4>Site</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="https://www.worldmoneyatlas.com" target="_blank" rel="noopener">World Money Atlas</a><a href="https://world-car-atlas.vercel.app" target="_blank" rel="noopener">World Car Atlas</a></div></div>
     <p class="legal">Lists and facts from Wikidata (CC0). Pictures from Wikimedia Commons under their authors' free licences. Titles, names and trademarks belong to their owners; this site only describes them and links to more information.</p></footer>`);
