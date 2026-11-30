@@ -97,6 +97,22 @@ window.MEDIA_TOP = {
 ["Radio calisthenics",957396,1928,"TOKYO - Ueno Park. (44690927411).jpg","Radio calisthenics",12,"",0,"Japan","sports program","NHK Radio 1|NHK World Radio Japan|NHK Radio 2" ,""],
 ["Radio Orange",832241,1940,"","Radio Oranje",12,"",0,"United Kingdom","","BBC World Service" ,""]
   ],
+  "song": [
+["Gangnam Style",890,2012,"NASA Gangnam Style dance.gif","Gangnam Style",77,"",0,"","K-pop","Psy" ,"YG Entertainment" ,""],
+["Tiến Quân Ca",208016,1944,"","Tiến quân ca",55,"",0,"Vietnam","national anthem","" ,"" ,""],
+["Bad Romance",153064,2009,"","Bad Romance",49,"",0,"United States","dance-pop|electropop","" ,"Sony Group|Cherrytree Records" ,"The Fame Monster"],
+["Telephone",188770,2010,"","Telephone (song)",43,"",0,"","dance-pop|electropop","" ,"Jive Records" ,"The Fame Monster"],
+["Alejandro",153044,2010,"","Alejandro (song)",43,"",0,"United States","Europop|dance music|electropop","" ,"Interscope Records|KonLive Distribution|Cherrytree Records" ,"The Fame Monster"],
+["I Wanna Go",179715,2011,"","I Wanna Go",43,"",0,"United States","Hi-NRG|dance music","Britney Spears" ,"Jive Records" ,"Femme Fatale"],
+["Beat It",210218,1983,"","Beat It",42,"",0,"United States","dance-rock|funk rock|hard rock|pop music","Michael Jackson" ,"" ,"Michael Jackson singles discography"],
+["Just Dance",189007,2008,"","Just Dance (song)",42,"",0,"United States","electropop|dance-pop","Colby O'Donis" ,"KonLive Distribution|Interscope Records" ,"The Fame"],
+["LoveGame",190960,2009,"","LoveGame",42,"",0,"United States","dance-pop|electropop","" ,"Interscope Records" ,"The Fame"],
+["Judas",188766,2011,"","Judas (Lady Gaga song)",42,"",0,"United States","electropop|dance-pop","" ,"KonLive Distribution|Interscope Records" ,"Born This Way"],
+["We Are the World",308895,1985,"USA For Africa – We Are The World 02.jpg","We Are the World",42,"",0,"","charity record|gospel music|pop music","USA for Africa" ,"Sony Music|Columbia Records|Epic Records" ,""],
+["The Edge of Glory",72646,2011,"","The Edge of Glory",41,"",0,"","dance-pop|synth-pop","" ,"KonLive Distribution|Interscope Records" ,"Born This Way"],
+["Earth Song",164599,1995,"","Earth Song",41,"",0,"United States","popular music","Michael Jackson" ,"Epic Records" ,"HIStory: Past, Present and Future, Book I"],
+["The Show Must Go On",517591,1991,"","The Show Must Go On (Queen song)",41,"",0,"","symphonic rock|hard rock|art rock|rock music","Queen" ,"Hollywood Records|Parlophone" ,"Innuendo"]
+  ],
   "streamer": [
 ["Donald Trump",22686,0,"Official Presidential Portrait of President Donald J. Trump (2025) (3x4).jpg","Donald Trump",338,"donaldtrump",87686091,"United States","politics"],
 ["Basshunter",383541,0,"Basshunter, 20 april 2008 in Halmstad.jpg","Basshunter",221,"areyoubasshunter",74878,"Sweden","electro"],

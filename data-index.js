@@ -8,6 +8,7 @@ const MEDIA_TYPES = {
   videogame: { n: "Video games", count: 10264, min: 6, person: 0, f: ["Developer", "Publisher", "Platform", "Series"] },
   tabletop: { n: "Board, card and role-playing games", count: 1902, min: 2, person: 0, f: ["Designer", "Publisher"] },
   album: { n: "Music albums", count: 6120, min: 12, person: 0, f: ["Artist", "Label"] },
+  song: { n: "Songs", count: 1836, min: 15, person: 0, f: ["Artist", "Label", "Album"] },
   podcast: { n: "Podcasts", count: 34, min: 4, person: 0, f: ["Creator"] },
   radio: { n: "Radio shows", count: 236, min: 3, person: 0, f: ["Network", "Creator"] },
   youtuber: { n: "YouTubers", count: 13079, min: 8, person: 1, f: [] },
