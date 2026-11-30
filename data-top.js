@@ -18,20 +18,20 @@ window.MEDIA_TOP = {
 ["Help!",201816,1965,"~Beatles ad 1965 just the beatles crop.jpg","Help!",56,"",0,"","rock music|folk rock|pop rock","The Beatles" ,"Parlophone"]
   ],
   "book": [
-["Qur’an",428,631,"AndalusQuran.JPG","Quran",283,"",0,"","religious literature","" ,"" ,""],
-["Iliad",8275,-800,"P. Oxy. 221.jpg","Iliad",182,"",0,"Ancient Greece","epic poem","Homer" ,"" ,"Epic Cycle"],
+["Qurʾān",428,631,"AndalusQuran.JPG","Quran",283,"",0,"","religious literature","" ,"" ,""],
+["Iliad",8275,-800,"P. Oxy. 221.jpg","Iliad",182,"",0,"Ancient Greece","epic poem","Homer" ,"" ,"Epikos Kyklos|Epic Cycle"],
 ["Old Testament",19786,0,"Armeno-Turkish Old Testament.png","Old Testament",179,"",0,"","religious literature","various authors" ,"" ,""],
-["Book of Genesis",9184,-500,"Каталянскі Стары Запавет 1465 року.jpg","Book of Genesis",178,"",0,"","religious text","Moses" ,"" ,"Pentateuch|Torah"],
-["Mahabharata",8276,0,"Kurukshetra.jpg","Mahabharata",169,"",0,"","epic poem","Vyasa" ,"" ,""],
+["Book of Genesis",9184,-500,"Каталянскі Стары Запавет 1465 року.jpg","Book of Genesis",178,"",0,"","religious text","Moses" ,"" ,"Torah|Pentateuch"],
+["Harry Potter",8337,1997,"Harry Potter Book and Wand.jpg","Harry Potter",171,"",1759889,"United Kingdom","young adult fiction|fantasy|children's fiction|developmental novel","J. K. Rowling" ,"Zangak|Raincoast Books|Qanun|Scholastic Corporation|Bloomsbury Publishing|Salamandra" ,""],
+["Mahabharata",8276,0,"Kurukshetra.jpg","Mahabharata",169,"",0,"","epic poem","Vyasa|वेदव्यास" ,"" ,""],
 ["One Thousand and One Nights",8258,0,"Sughrat.jpg","One Thousand and One Nights",161,"",0,"Middle East","","various authors" ,"" ,""],
-["Odyssey",35160,-800,"Fragment Odyssee 2245 2.jpg","Odyssey",160,"",0,"Ancient Greece","adventure fiction|epic poem","Homer" ,"" ,"Epic Cycle"],
-["Gospel of Mark",107388,0,"Oertzen Mark Kurdish 1.jpg","Gospel of Mark",155,"",0,"","Gospel","Mark the Evangelist" ,"" ,""],
-["Exodus",9190,0,"Bibbia di Federico da Montefeltro - BAV Urb.Lat.1&2 - Exodus f27r.jpg","Book of Exodus",152,"",0,"","religious text","" ,"" ,""],
-["The Little Prince",25338,1943,"Saint Exupery exhibit - Air & Space Museum, Le Bourget, Paris, France, absent artwork and not subject to copyright.jpg","The Little Prince",151,"",0,"United States|France","lyrical novel|children's fiction|philosophical fiction|tale|children's and young adult literature|science fantasy","Antoine de Saint-Exupéry" ,"" ,""],
-["Gospel of Luke",39939,85,"P. Chester Beatty I, folio 13-14, recto.jpg","Gospel of Luke",149,"",0,"","Gospel","Luke the Evangelist" ,"" ,""],
-["The Lord of the Rings",15228,1954,"El Señor de los Anillos lectura.jpg","The Lord of the Rings",149,"",0,"United Kingdom","high fantasy|adventure fiction|fantasy","J. R. R. Tolkien" ,"George Allen & Unwin Limited" ,""],
-["Don Quixote",480,1605,"Miguel de Cervantes (1605) El ingenioso hidalgo Don Quixote de la Mancha.png","Don Quixote",147,"",0,"Spain","found manuscript|adventure fiction|parody|chivalric romance","Miguel de Cervantes" ,"" ,""],
-["Torah",34990,0,"Torah2.jpg","Torah",143,"",0,"","biblical literature","Moses" ,"" ,"Tanakh"]
+["Odyssey",35160,-800,"Fragment Odyssee 2245 2.jpg","Odyssey",160,"",0,"Ancient Greece","adventure fiction|epic poem","Homer" ,"" ,"Epic Cycle|Epikos Kyklos"],
+["Euangelion kata Markon",107388,0,"Oertzen Mark Kurdish 1.jpg","Gospel of Mark",155,"",0,"","Gospel","Mark the Evangelist" ,"" ,""],
+["Šəmōṯ",9190,0,"Bibbia di Federico da Montefeltro - BAV Urb.Lat.1&2 - Exodus f27r.jpg","Book of Exodus",152,"",0,"","religious text","" ,"" ,""],
+["The Little Prince",25338,1943,"Saint Exupery exhibit - Air & Space Museum, Le Bourget, Paris, France, absent artwork and not subject to copyright.jpg","The Little Prince",151,"",0,"United States|France","philosophical fiction|tale|children's and young adult literature|lyrical novel|children's fiction|science fantasy","Antoine de Saint-Exupéry" ,"" ,""],
+["The Lord of the Rings",15228,1954,"El Señor de los Anillos lectura.jpg","The Lord of the Rings",149,"",0,"United Kingdom","high fantasy|fantasy|adventure fiction","J. R. R. Tolkien" ,"George Allen & Unwin Limited" ,""],
+["Euangelion kata Loukan",39939,85,"P. Chester Beatty I, folio 13-14, recto.jpg","Gospel of Luke",149,"",0,"","Gospel","Luke the Evangelist" ,"" ,""],
+["Don Quijote",480,1605,"Miguel de Cervantes (1605) El ingenioso hidalgo Don Quixote de la Mancha.png","Don Quixote",147,"",0,"Spain","found manuscript|adventure fiction|parody|chivalric romance","Miguel de Cervantes Saavedra|Miguel de Cervantes" ,"" ,""]
   ],
   "character": [
 ["Mickey Mouse",11934,1928,"","Mickey Mouse",180,"",7060000,"United States","","Ub Iwerks|Walt Disney" ,"The Pointer|Mickey Mouse Clubhouse|The Gallopin' Gaucho|Runaway Brain|Mickey's Once Upon a Christmas|Plane Crazy" ,"Mickey Mouse franchise" ,"Mickey Mouse universe"],
