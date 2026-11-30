@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Media Atlas · Books, movies, TV, games and online video</title>
+<meta name="description" content="A free guide to the world's best-known books, comics, movies, TV series, video games, board games, YouTubers, Twitch streamers, web videos and podcasts.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+</head>
+<body data-page="home">
+<main>
+  <section class="hero">
+    <p class="kicker">Explore</p>
+    <h1>Every story, game and <span class="grad">screen</span></h1>
+    <p class="lead">The world's best-known books, comics, movies, TV series, video games, board games, YouTubers, Twitch streamers, web videos and podcasts, with pictures and links to read, watch or play.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+  <nav class="kinds" id="kinds" aria-label="Kinds of media"></nav>
+  <div id="rows"></div>
+</main>
+<script src="data-index.js"></script>
+<script src="common.js"></script>
+<script src="lang.js"></script>
+<script>
+(function () {
+  "use strict";
+  const { KINDS, card, esc } = MA, $ = s => document.querySelector(s);
+  const kinds = Object.keys(KINDS).filter(k => MEDIA_TYPES[k]);
+  const total = kinds.reduce((s, k) => s + MEDIA_TYPES[k].count, 0);
+  $("#stats").innerHTML = `<div><b>${total.toLocaleString("en")}</b><span>titles and creators</span></div><div><b>${kinds.length}</b><span>kinds of media</span></div>` +
+    ["film", "book", "videogame"].filter(k => MEDIA_TYPES[k]).map(k => `<div><b>${MEDIA_TYPES[k].count.toLocaleString("en")}</b><span>${esc(MEDIA_TYPES[k].n.toLowerCase())}</span></div>`).join("");
+  $("#kinds").innerHTML = kinds.map(k => `<a href="browse.html?kind=${k}" style="--c:${KINDS[k][2]}"><span>${KINDS[k][1]}</span><b>${esc(MEDIA_TYPES[k].n)}</b><small>${MEDIA_TYPES[k].count.toLocaleString("en")} on the site</small></a>`).join("");
+  // a row of the 12 best known of each kind, loaded one after another
+  $("#rows").innerHTML = kinds.map(k => `<section><div class="rowh"><h2>${KINDS[k][1]} Best-known ${esc(MEDIA_TYPES[k].n.toLowerCase())}</h2><a href="browse.html?kind=${k}">See all ${MEDIA_TYPES[k].count.toLocaleString("en")} →</a></div><div class="row" id="row-${k}"><p class="muted">Loading…</p></div></section>`).join("");
+  const load = k => new Promise(ok => { const s = document.createElement("script"); s.src = "data-" + k + ".js"; s.onload = ok; s.onerror = ok; document.head.appendChild(s); });
+  (async () => { for (const k of kinds) { await load(k); const list = (window.MEDIA || {})[k] || []; document.getElementById("row-" + k).innerHTML = list.slice(0, 12).map((x, i) => card(k, x, i + 1)).join(""); } })();
+})();
+</script>
+</body>
+</html>
