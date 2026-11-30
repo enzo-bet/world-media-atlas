@@ -2,7 +2,7 @@
 const MEDIA_TYPES = {
   book: { n: "Books", count: 5723, min: 10, person: 0, f: ["Author", "Publisher", "Series"] },
   comic: { n: "Comics and manga", count: 2968, min: 5, person: 0, f: ["Author", "Publisher", "Series"] },
-  film: { n: "Movies", count: 5324, min: 25, person: 0, f: ["Director"] },
+  film: { n: "Movies", count: 19057, min: 12, person: 0, f: ["Director", "Studio", "Franchise", "Based on"] },
   tv: { n: "TV series", count: 3068, min: 15, person: 0, f: ["Creator"] },
   web: { n: "Web videos, web series and memes", count: 757, min: 3, person: 0, f: ["Creator"] },
   videogame: { n: "Video games", count: 2550, min: 15, person: 0, f: ["Developer"] },
