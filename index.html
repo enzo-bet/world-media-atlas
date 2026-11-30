@@ -23,6 +23,7 @@
   <div id="groups"></div>
 </main>
 <script src="data-index.js"></script>
+<script src="data-top.js"></script>
 <script src="common.js"></script>
 <script src="lang.js"></script>
 <script>
@@ -45,8 +46,8 @@
   const load = k => new Promise(ok => { const s = document.createElement("script"); s.src = "data-" + k + ".js"; s.onload = ok; s.onerror = ok; document.head.appendChild(s); });
   const pics = [];
   (async () => {
-    for (const k of kinds) {
-      await load(k); const list = (window.MEDIA || {})[k] || [];
+    for (const k of kinds) { await new Promise(r => setTimeout(r, 0));
+      const list = (window.MEDIA_TOP || {})[k] || []; (window.MEDIA = window.MEDIA || {})[k] = (window.MEDIA[k] || list);
       document.getElementById("row-" + k).innerHTML = list.slice(0, 14).map((x, i) => card(k, x, i + 1)).join("");
       list.filter(x => x[3]).slice(0, 4).forEach(x => pics.push(x[3]));
       if (pics.length >= 12 && !$("#mosaic").children.length) $("#mosaic").innerHTML = pics.slice(0, 24).map(p => `<img src="${commons(p, 240)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`).join("");
