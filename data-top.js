@@ -81,6 +81,22 @@ window.MEDIA_TOP = {
 ["My Dad Wrote a Porno",28055822,0,"","My Dad Wrote a Porno",6,"",156983,"","comedy podcast",""],
 ["Skeptoid",4353114,0,"Brian dunning.jpg","Skeptoid",5,"",5417,"","science podcast",""]
   ],
+  "press": [
+["The New York Times",9684,1851,"","The New York Times",125,"",4710000,"United States","","The New York Times Company|A. G. Sulzberger"],
+["The Guardian",11148,1821,"","The Guardian",111,"",10878171,"United Kingdom","","Guardian Media Group|Guardian News and Media Ltd."],
+["Forbes",25161472,1917,"Forbes building in NYC.jpg","Forbes",106,"",1860000,"United States","","Forbes"],
+["Guinness World Records",41675,1955,"6764 Guinness.JPG","Guinness World Records",105,"",13200000,"United Kingdom","reference work",""],
+["Time",43297,1923,"Time Magazine - first cover.jpg","Time (magazine)",100,"",19457207,"United States","","Marc Benioff|Time USA, LLC"],
+["The Washington Post",166032,1877,"Washingtonpost.JPG","The Washington Post",97,"",2800000,"United States","","Fred Ryan|Jeff Bezos"],
+["The Times",50008,1785,"","The Times",89,"",1768821,"United Kingdom","","The Amalgamated Press|News Corporation|News UK|Times Media"],
+["The Wall Street Journal",164746,1889,"","The Wall Street Journal",86,"",20476651,"United States","","Dow Jones & Company"],
+["Playboy",150820,1953,"","Playboy",81,"",1577753,"United States","pornographic film","PLBY Group"],
+["Billboard",485240,1894,"","Billboard (magazine)",79,"",14113306,"United States","",""],
+["The Economist",180089,1843,"The Economist Cover (Aug 1, 2020).jpg","The Economist",77,"",27189534,"United Kingdom","news magazine","The Economist Group"],
+["Le Monde",12461,1944,"","Le Monde",74,"",10572526,"France","","Groupe Le Monde|Louis Dreyfus|Jérôme Fenoglio|Societe Editrice Du Monde"],
+["Rolling Stone",33511,1967,"","Rolling Stone",72,"",6380687,"United States","",""],
+["Pravda",183644,1912,"Газета «Правда». 1912, №01.pdf","Pravda",70,"",0,"Russia|Soviet Union","","Communist Party of the Russian Federation"]
+  ],
   "radio": [
 ["Ö3 Austria Top 40",293628,0,"Ö3 Austria Top 40.png","Ö3 Austria Top 40",43,"",0,"","","" ,""],
 ["Grand Ole Opry",7098695,1925,"","Grand Ole Opry",31,"",887000,"United States","music television","WSM" ,""],
@@ -192,6 +208,22 @@ window.MEDIA_TOP = {
 ["Invisible Pink Unicorn",211531,0,"","Invisible Pink Unicorn",43,"",0,"","",""],
 ["Rickrolling",695677,0,"Rick Astley impersonator rickrolling a basketball game.png","Rickrolling",42,"",0,"","",""],
 ["Emily in Paris",64584978,2020,"","Emily in Paris",41,"",0,"United States","romance television series","Darren Star"]
+  ],
+  "website": [
+["Facebook",355,2004,"","Facebook",264,"",1970000,"United States","","Meta Platforms" ,""],
+["YouTube",866,2005,"","YouTube",246,"",78543236,"","","Google" ,""],
+["X",918,2006,"","X (social network)",208,"",381000,"","","X Corp." ,"X Corp."],
+["Netflix",907311,2007,"","Netflix",144,"",23100000,"United States","","" ,""],
+["ChatGPT",115564437,2022,"","ChatGPT",142,"",0,"United States","","OpenAI" ,"OpenAI"],
+["TikTok",48938223,2016,"","TikTok",139,"",2123411,"","","" ,"Beijing Microbroadcast Vision Technology"],
+["Google Translate",135622,2006,"","Google Translate",124,"",0,"","","Google" ,"Google"],
+["Skype",40984,2003,"","Skype",112,"",4964812,"","Voice over IP|instant messaging client","Microsoft" ,"Skype Technologies"],
+["Wikinews",964,2004,"","Wikinews",110,"",0,"United States","","" ,""],
+["Forbes",25161472,1917,"","Forbes",106,"",1860000,"United States","","Forbes" ,""],
+["Guinness World Records",41675,1955,"","Guinness World Records",105,"",13200000,"United Kingdom","reference work","" ,""],
+["Google Maps",12013,2005,"","Google Maps",105,"",4192299,"","","Google" ,"Google"],
+["Wikispecies",13679,2004,"","Wikispecies",104,"",0,"","","" ,""],
+["Spotify",689141,2006,"","Spotify",104,"",2070000,"Sweden","","" ,"Spotify Technology"]
   ],
   "youtuber": [
 ["Barack Obama",76,0,"President Barack Obama.jpg","Barack Obama",343,"UCdn86UYrf54lXfVli9CB6Aw",133309684,"United States","constitutional law"],
