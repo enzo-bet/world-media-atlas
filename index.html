@@ -18,7 +18,14 @@
     <p class="kicker">Explore</p>
     <h1>Every story, game, song and <span class="grad">screen</span></h1>
     <p class="lead" id="lead"></p>
+    <div class="hsearch"><input type="search" id="hq" placeholder="Search every title, creator and character…" aria-label="Search the whole atlas" autocomplete="off"><div class="hres" id="hres" hidden></div></div>
     <div class="stats" id="stats"></div>
+    <nav class="discover" aria-label="Discover">
+      <a href="awards.html" style="--c:#ffcf5c"><span>🏆</span><b>Awards and winners</b><small>Oscars, Palme d'Or, Booker, Grammys, Emmys, Tonys and game of the year, year by year</small></a>
+      <a href="years.html" style="--c:#5ee0d0"><span>🗓️</span><b>Year explorer</b><small>Pick a year and see what came out: films, games, albums, books and more</small></a>
+      <a href="quiz.html" style="--c:#ff5fa2"><span>❓</span><b>Which came first?</b><small>A quick quiz: two titles, guess which one is older</small></a>
+      <a href="#" data-surprise style="--c:#9b6bff"><span>🎲</span><b>Surprise me</b><small>Open a random title from anywhere in the atlas</small></a>
+    </nav>
   </section>
   <div id="groups"></div>
 </main>
@@ -44,6 +51,29 @@
       ${ks.map(k => `<div class="rowh"><h3>${KINDS[k][1]} Best-known ${esc(MEDIA_TYPES[k].n.toLowerCase())}</h3><a href="browse.html?kind=${k}">See all →</a></div><div class="row" id="row-${k}"><p class="muted">Loading…</p></div>`).join("")}</section>`;
   }).join("");
   const load = k => new Promise(ok => { const s = document.createElement("script"); s.src = "data-" + k + ".js"; s.onload = ok; s.onerror = ok; document.head.appendChild(s); });
+  // search every title: the index (data-search.js) loads the first time someone types
+  let S = null, sel = -1, hits = [];
+  const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const getIndex = () => S || (S = new Promise(ok => { const s = document.createElement("script"); s.src = "data-search.js"; s.onload = () => { const out = [];
+    for (const k in (window.MEDIA_SEARCH || {})) if (KINDS[k]) window.MEDIA_SEARCH[k].forEach((x, i) => out.push([norm(x[0]), k, x[0], x[1], x[2], i])); ok(out); }; s.onerror = () => ok([]); document.head.appendChild(s); }));
+  async function search() {
+    const q = norm($("#hq").value.trim()), box = $("#hres");
+    if (q.length < 2) { box.hidden = true; return; }
+    box.hidden = false; if (!S) box.innerHTML = "<p>Loading the search index…</p>";
+    const I = await getIndex(); if (norm($("#hq").value.trim()) !== q) return;
+    const starts = [], has = [];
+    for (const r of I) { const p = r[0].indexOf(q); if (p === 0) starts.push(r); else if (p > 0 && has.length < 400) has.push(r); if (starts.length > 400) break; }
+    const rank = (a, b) => a[5] - b[5];
+    hits = starts.sort(rank).concat(has.sort(rank)).slice(0, 30); sel = -1;
+    box.innerHTML = hits.length ? hits.map((h, i) => `<button type="button" data-i="${i}"><i>${KINDS[h[1]][1]}</i>${esc(h[2])}<small>${esc(KINDS[h[1]][0])}${h[4] ? " · " + MA.yearTxt(h[4]) : ""}</small></button>`).join("") : "<p>Nothing found. Try fewer letters.</p>";
+  }
+  let tmr; $("#hq").addEventListener("input", () => { clearTimeout(tmr); tmr = setTimeout(search, 120); });
+  $("#hq").addEventListener("focus", () => { getIndex(); if ($("#hq").value.trim().length > 1) $("#hres").hidden = false; });
+  $("#hq").addEventListener("keydown", e => { const B = [...document.querySelectorAll("#hres button")]; if (!B.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + B.length) % B.length; B.forEach((b, i) => b.classList.toggle("on", i === sel)); B[sel].scrollIntoView({ block: "nearest" }); }
+    if (e.key === "Enter") B[Math.max(sel, 0)].click(); if (e.key === "Escape") $("#hres").hidden = true; });
+  $("#hres").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const h = hits[+b.dataset.i]; $("#hres").hidden = true; MA.open(h[1], h[3]); });
+  document.addEventListener("click", e => { if (!e.target.closest(".hsearch")) $("#hres").hidden = true; });
   const pics = [];
   (async () => {
     for (const k of kinds) { await new Promise(r => setTimeout(r, 0));

@@ -63,19 +63,36 @@
     function close() { m.hidden = true; document.body.classList.remove("modal-open"); }
   }
   // clicking any card opens its detail window
-  document.addEventListener("click", e => { const c = e.target.closest(".card[data-q]"); if (!c || e.target.closest("a")) return; const k = c.dataset.k, x = ((window.MEDIA || {})[k] || []).find(i => String(i[1]) === c.dataset.q); if (x) detail(k, x); });
-  document.addEventListener("keydown", e => { if (e.key !== "Enter") return; const c = e.target.closest && e.target.closest(".card[data-q]"); if (c) c.click(); });
-  window.MA = { esc, hue, KINDS, GROUPS, card, detail, commons, fmtN, first, yearTxt };
+  // load a kind's full list once (data-<kind>.js), then open any of its titles
+  const loading = {};
+  const loadKind = k => loading[k] || (loading[k] = new Promise(ok => { const full = (window.MEDIA || {})[k]; if (full && full.length > 14) return ok();
+    const s = document.createElement("script"); s.src = "data-" + k + ".js"; s.onload = ok; s.onerror = ok; document.head.appendChild(s); }));
+  async function open(k, q) {
+    let x = ((window.MEDIA || {})[k] || []).find(i => String(i[1]) === String(q));
+    if (!x) { document.body.style.cursor = "progress"; await loadKind(k); document.body.style.cursor = ""; x = ((window.MEDIA || {})[k] || []).find(i => String(i[1]) === String(q)); }
+    if (x) detail(k, x); else window.open("https://www.wikidata.org/wiki/Q" + q, "_blank", "noopener");
+  }
+  async function surprise() {
+    const T0 = T(), ks = Object.keys(KINDS).filter(k => T0[k]); const k = ks[Math.floor(Math.random() * ks.length)];
+    await loadKind(k); const L = ((window.MEDIA || {})[k] || []).filter(x => x[3]); if (L.length) detail(k, L[Math.floor(Math.random() * Math.min(L.length, 4000))]);
+  }
+  document.addEventListener("click", e => { const s = e.target.closest("[data-surprise]"); if (s) { e.preventDefault(); surprise(); return; }
+    const c = e.target.closest("[data-q][data-k]"); if (!c || e.target.closest("a")) return; open(c.dataset.k, c.dataset.q); });
+  document.addEventListener("keydown", e => { if (e.key !== "Enter") return; const c = e.target.closest && e.target.closest("[data-q][data-k]"); if (c) c.click(); });
+  window.MA = { esc, hue, KINDS, GROUPS, card, detail, commons, fmtN, first, yearTxt, open, loadKind, surprise };
 
   const page = document.body.dataset.page;
   document.body.insertAdjacentHTML("afterbegin", `<header class="site"><a class="logo" href="index.html"><img src="logo.svg" alt="" width="40" height="40"> WORLD MEDIA <b>ATLAS</b></a>
     <nav>${["Home", ...GROUPS].map(g => g === "Home" ? `<a class="nav-link${page === "home" ? " on" : ""}" href="index.html">Home</a>` :
       `<span class="nav-g"><a class="nav-link${KINDS[page] && KINDS[page][3] === g ? " on" : ""}" href="index.html#g-${g}">${g}</a><span class="nav-menu">${Object.entries(KINDS).filter(([, v]) => v[3] === g).map(([k, v]) => `<a href="browse.html?kind=${k}">${v[1]} ${v[0]}</a>`).join("")}</span></span>`).join("")}
-      <a class="nav-link${page === "about" ? " on" : ""}" href="about.html">About</a></nav></header>`);
+      <span class="nav-g"><a class="nav-link nav-disc${["awards", "years", "quiz"].includes(page) ? " on" : ""}" href="awards.html">✨ Discover</a><span class="nav-menu"><a href="awards.html">🏆 Awards and winners</a><a href="years.html">🗓️ Year explorer</a><a href="quiz.html">❓ Which came first? quiz</a><a href="#" data-surprise>🎲 Surprise me</a></span></span>
+      <a class="nav-link${page === "about" ? " on" : ""}" href="about.html">About</a></nav>
+    <button type="button" class="surprise" data-surprise title="Open a random title">🎲 <span>Surprise me</span></button></header>`);
   document.body.insertAdjacentHTML("beforeend", `<footer class="site"><div class="fgrid">
     <div><a class="logo" href="index.html"><img src="logo.svg" alt="" width="40" height="40"> WORLD MEDIA <b>ATLAS</b></a><p>A free guide to the world's best-known books, films, series, games, music, creators and more.</p></div>
     ${GROUPS.slice(0, 3).map(g => `<div><h4>${g}</h4>${Object.entries(KINDS).filter(([, v]) => v[3] === g).map(([k, v]) => `<a href="browse.html?kind=${k}">${v[0]}</a>`).join("")}</div>`).join("")}
     <div><h4>Listen, online and characters</h4>${Object.entries(KINDS).filter(([, v]) => v[3] === "Listen" || v[3] === "Online" || v[3] === "Characters").map(([k, v]) => `<a href="browse.html?kind=${k}">${v[0]}</a>`).join("")}</div>
+    <div><h4>Discover</h4><a href="awards.html">Awards and winners</a><a href="years.html">Year explorer</a><a href="quiz.html">Which came first? quiz</a><a href="#" data-surprise>Surprise me</a></div>
     <div><h4>Site</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="https://www.worldmoneyatlas.com" target="_blank" rel="noopener">World Money Atlas</a><a href="https://world-car-atlas.vercel.app" target="_blank" rel="noopener">World Car Atlas</a></div></div>
     <p class="legal">Lists and facts from Wikidata (CC0). Pictures from Wikimedia Commons under their authors' free licences. Titles, names and trademarks belong to their owners; this site only describes them and links to more information.</p></footer>`);
 })();

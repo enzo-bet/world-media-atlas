@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which came first? · World Media Atlas</title>
+<meta name="description" content="A quick quiz: two films, games, books, albums or characters, which one came out first?">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+</head>
+<body data-page="quiz">
+<main>
+  <section class="hero" style="text-align:center">
+    <p class="kicker">Discover · Quiz</p>
+    <h1>Which came <span class="grad">first?</span></h1>
+    <p class="lead" style="margin:0 auto">Two titles, one question: which one came out earlier? Pick a card. Your best streak is saved in this browser.</p>
+  </section>
+  <div class="quiz">
+    <div class="qkinds" id="qkinds"></div>
+    <div class="qscore"><div><b id="sc">0</b><span>score</span></div><div><b id="st">0</b><span>streak</span></div><div><b id="be">0</b><span>best streak</span></div></div>
+    <div class="qpair" id="pair"></div>
+    <p class="qmsg" id="msg" aria-live="polite"></p>
+    <button type="button" class="btn" id="nxt" hidden>Next pair →</button>
+  </div>
+</main>
+<script src="data-index.js"></script>
+<script src="data-years.js"></script>
+<script src="common.js"></script>
+<script src="lang.js"></script>
+<script>
+(function () {
+  "use strict";
+  const { esc, hue, commons, KINDS } = MA, $ = s => document.querySelector(s), Y = window.MEDIA_YEARS || {};
+  const pool = []; for (const y in Y) { if (+y < 1850) continue; for (const k in Y[y]) Y[y][k].forEach(x => { if (x[2]) pool.push([k, x[0], x[1], x[2], +y]); }); }
+  const ks = Object.keys(KINDS).filter(k => pool.some(p => p[0] === k));
+  let on = new Set(["film", "videogame", "album", "book", "tv"].filter(k => ks.includes(k))), score = 0, streak = 0, best = 0, pair = null;
+  try { best = +localStorage.getItem("wma-quiz-best") || 0; } catch (e) {}
+  $("#be").textContent = best;
+  function kindsUi() { $("#qkinds").innerHTML = `<button type="button" data-k="*" class="${on.size === ks.length ? "on" : ""}">Everything</button>` + ks.map(k => `<button type="button" data-k="${k}" class="${on.has(k) ? "on" : ""}">${KINDS[k][1]} ${KINDS[k][0]}</button>`).join(""); }
+  const pick = L => L[Math.floor(Math.random() * L.length)];
+  function next() {
+    const L = pool.filter(p => on.has(p[0])); if (L.length < 2) { $("#pair").innerHTML = "<p class='muted'>Pick at least one kind with pictures.</p>"; return; }
+    let a = pick(L), b = pick(L), n = 0; while ((b[4] === a[4] || b[2] === a[2] || Math.abs(b[4] - a[4]) > 40) && n++ < 200) b = pick(L);
+    pair = [a, b];
+    $("#pair").innerHTML = pair.map((p, i) => `<button type="button" class="qcard" data-i="${i}"><span class="cover" style="--h:${hue(p[1])}"><span>${KINDS[p[0]][1]}</span><b>${esc(p[1])}</b></span><img src="${commons(p[3], 500)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span class="qyear">${p[4]}</span><span class="qinfo"><b>${esc(p[1])}</b><small>${KINDS[p[0]][1]} ${KINDS[p[0]][0]}</small></span></button>`).join(`<span class="qvs">or</span>`);
+    $("#msg").textContent = ""; $("#nxt").hidden = true;
+  }
+  $("#pair").addEventListener("click", e => {
+    const c = e.target.closest(".qcard"); if (!c || c.disabled) return;
+    const i = +c.dataset.i, ok = pair[i][4] < pair[1 - i][4], cards = document.querySelectorAll(".qcard");
+    cards.forEach((el, j) => { el.disabled = true; el.classList.add("shown", pair[j][4] < pair[1 - j][4] ? "right" : "wrong"); });
+    if (ok) { score++; streak++; if (streak > best) { best = streak; try { localStorage.setItem("wma-quiz-best", best); } catch (e) {} } } else streak = 0;
+    $("#sc").textContent = score; $("#st").textContent = streak; $("#be").textContent = best;
+    const gap = Math.abs(pair[0][4] - pair[1][4]);
+    $("#msg").innerHTML = (ok ? "✅ Right! " : "❌ Not quite. ") + `${esc(pair[0][4] < pair[1][4] ? pair[0][1] : pair[1][1])} came ${gap} year${gap > 1 ? "s" : ""} earlier.`;
+    $("#nxt").hidden = false; $("#nxt").focus();
+  });
+  $("#nxt").onclick = next;
+  $("#qkinds").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const k = b.dataset.k;
+    if (k === "*") on = new Set(ks); else if (on.has(k) && on.size > 1) on.delete(k); else on.add(k); kindsUi(); next(); });
+  kindsUi(); next();
+})();
+</script>
+<script src="chat.js" data-site="World Media Atlas" data-repo="enzo-bet/world-media-atlas" data-repo-id="R_kgDOWA5dcg" data-category="General" data-category-id="DIC_kwDOWA5dcs4DMUbH" defer></script>
+</body>
+</html>

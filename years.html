@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year explorer · World Media Atlas</title>
+<meta name="description" content="Pick any year and see the best-known films, series, books, games, albums, songs and characters that came out that year.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+</head>
+<body data-page="years">
+<main>
+  <section class="hero">
+    <p class="kicker">Discover</p>
+    <h1>Year <span class="grad">explorer</span></h1>
+    <p class="lead">Pick a year to see what the world was watching, reading, playing and listening to. Try the year you were born.</p>
+  </section>
+  <div class="yearbox">
+    <span class="bigyear" id="big">1999</span>
+    <div class="ynav"><button type="button" id="prev" aria-label="Previous year">‹</button><button type="button" id="next" aria-label="Next year">›</button></div>
+    <input type="range" id="range" min="1900" max="2026" value="1999" aria-label="Year">
+    <input type="number" id="num" min="-3000" max="2026" value="1999" aria-label="Type a year">
+    <button type="button" class="btn" id="rand">🎲 Random year</button>
+  </div>
+  <div class="decs" id="decs" aria-label="Jump to a decade"></div>
+  <p class="count" id="ycount"></p>
+  <div id="yout"></div>
+</main>
+<script src="data-index.js"></script>
+<script src="data-years.js"></script>
+<script src="common.js"></script>
+<script src="lang.js"></script>
+<script>
+(function () {
+  "use strict";
+  const { esc, hue, commons, KINDS } = MA, $ = s => document.querySelector(s), Y = window.MEDIA_YEARS || {};
+  const T = typeof MEDIA_TYPES !== "undefined" ? MEDIA_TYPES : {};
+  const years = Object.keys(Y).map(Number).sort((a, b) => a - b);
+  let y = +(new URLSearchParams(location.search).get("y") || 1999);
+  $("#decs").innerHTML = Array.from({ length: 13 }, (_, i) => 1900 + i * 10).map(d => `<button type="button" data-d="${d}">${d}s</button>`).join("");
+  const mini = (k, x) => `<article class="card k-${k}" data-k="${k}" data-q="${x[1]}" tabindex="0" role="button" aria-label="${esc(x[0])}: more details">
+      <div class="pic"><span class="cover" style="--h:${hue(x[0])}"><span>${KINDS[k][1]}</span><b>${esc(x[0])}</b><small>${esc(KINDS[k][0])}</small></span>${x[2] ? `<img src="${commons(x[2])}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</div>
+      <div class="body"><h3>${esc(x[0])}</h3><p class="meta">${esc(KINDS[k][0])}</p></div></article>`;
+  function show() {
+    y = Math.max(-3000, Math.min(2026, Math.round(y) || 0));
+    $("#big").textContent = y < 0 ? -y + " BC" : y; $("#range").value = Math.max(1900, y); $("#num").value = y;
+    document.querySelectorAll("#decs button").forEach(b => b.classList.toggle("on", +b.dataset.d === Math.floor(y / 10) * 10));
+    const d = Y[y] || {}, ks = Object.keys(KINDS).filter(k => d[k] && d[k].length);
+    const n = ks.reduce((s, k) => s + d[k].length, 0);
+    $("#ycount").textContent = n ? `${n} highlights from ${y < 0 ? -y + " BC" : y} across ${ks.length} kinds of media` : "";
+    $("#yout").innerHTML = ks.map(k => `<div class="ysec"><h2>${KINDS[k][1]} ${esc((T[k] || {}).n || KINDS[k][0])}</h2><a href="browse.html?kind=${k}&by=Decade&v=${Math.floor(y / 10) * 10}">More from the ${Math.floor(y / 10) * 10}s →</a></div><div class="ygrid">${d[k].map(x => mini(k, x)).join("")}</div>`).join("")
+      || `<p class="muted">Nothing recorded for this year yet. Try another one.</p>`;
+    history.replaceState(null, "", "?y=" + y);
+  }
+  $("#prev").onclick = () => { y--; show(); }; $("#next").onclick = () => { y++; show(); };
+  $("#range").oninput = e => { y = +e.target.value; show(); };
+  $("#num").onchange = e => { y = +e.target.value; show(); };
+  $("#rand").onclick = () => { const r = years.filter(v => v >= 1920); y = r[Math.floor(Math.random() * r.length)]; show(); };
+  $("#decs").onclick = e => { const b = e.target.closest("button"); if (b) { y = +b.dataset.d + (y % 10 + 10) % 10; show(); } };
+  document.addEventListener("keydown", e => { if (e.target.matches("input")) return; if (e.key === "ArrowLeft") { y--; show(); } if (e.key === "ArrowRight") { y++; show(); } });
+  show();
+})();
+</script>
+<script src="chat.js" data-site="World Media Atlas" data-repo="enzo-bet/world-media-atlas" data-repo-id="R_kgDOWA5dcg" data-category="General" data-category-id="DIC_kwDOWA5dcs4DMUbH" defer></script>
+</body>
+</html>
