@@ -152,14 +152,14 @@ window.MEDIA_TOP = {
 ["Othello",26833,1604,"Thomas Keene in Othello 1884 Poster.JPG","Othello",94,"",0,"England","tragedy|theatre","William Shakespeare" ,""],
 ["King Lear",181598,1606,"King Lear.jpg","King Lear",94,"",0,"","tragedy","William Shakespeare" ,""],
 ["A Midsummer Night's Dream",104871,1595,"Midsommer nights dreame 1600 Quarto title page.jpg","A Midsummer Night's Dream",83,"",0,"Kingdom of England","comedy","William Shakespeare" ,""],
-["Carmen",185968,1850,"Carmen - illustration by Luc for Journal Amusant 1911.jpg","Carmen",75,"",0,"","opera|opéra comique|French opera","Georges Bizet" ,"Georges Bizet"],
+["Carmen",185968,1850,"Carmen - illustration by Luc for Journal Amusant 1911.jpg","Carmen",75,"",0,"","opera|French opera|opéra comique","Georges Bizet" ,"Georges Bizet"],
 ["Julius Caesar",215750,1599,"Brutus and the Ghost of Caesar 1802.jpg","Julius Caesar (play)",72,"",0,"","tragedy","William Shakespeare" ,""],
-["Oedipus Rex",148643,-424,"Oedipus.jpg","Oedipus Rex",71,"",0,"","Greek tragedy","Sophocles" ,""],
 ["The Tempest",86440,1611,"Miranda - The Tempest JWW.jpg","The Tempest",71,"",0,"Kingdom of England","tragicomedy","William Shakespeare" ,""],
 ["Antigone",241077,-441,"Lytras nikiforos antigone polynices.jpeg","Antigone (Sophocles play)",71,"",0,"","Greek tragedy","Sophocles" ,""],
+["Oedipus Rex",148643,-424,"Oedipus.jpg","Oedipus Rex",71,"",0,"","Greek tragedy","Sophocles" ,""],
 ["The Merchant of Venice",206400,1596,"Merchant venice tp.jpg","The Merchant of Venice",68,"",0,"","tragicomedy","William Shakespeare" ,""],
-["The Magic Flute",5064,1791,"Zauberflöte-Theaterzettel1791.jpg","The Magic Flute",68,"",0,"Archduchy of Austria","opera|singspiel","" ,"Wolfgang Amadeus Mozart"],
-["Swan Lake",199786,1877,"Wiener Staatsoper Schwanensee Szene Akt4.jpg","Swan Lake",64,"",0,"","ballet","" ,"Pyotr Ilyich Tchaikovsky"]
+["Die Zauberflöte",5064,1791,"Zauberflöte-Theaterzettel1791.jpg","The Magic Flute",68,"",0,"Archduchy of Austria","opera|singspiel","" ,"Wolfgang Amadeus Mozart"],
+["Swan Lake",199786,1877,"Wiener Staatsoper Schwanensee Szene Akt4.jpg","Swan Lake",64,"",0,"","ballet","" ,"Pyotr Ilyich Tchaikovsky|Pjotr Iljitsj Tsjaikovski"]
   ],
   "streamer": [
 ["Donald Trump",22686,0,"Official Presidential Portrait of President Donald J. Trump (2025) (3x4).jpg","Donald Trump",338,"donaldtrump",87686091,"United States","actor|politics|commerce|writer|entrepreneur|politician"],

@@ -5,7 +5,7 @@ const MEDIA_TYPES = {
   press: { n: "Newspapers and magazines", count: 1124, min: 10, person: 0, f: ["Publisher"] },
   film: { n: "Movies", count: 37426, min: 8, person: 0, f: ["Director", "Studio", "Franchise", "Based on"] },
   tv: { n: "TV series", count: 15597, min: 5, person: 0, f: ["Creator", "Network", "Studio", "Franchise"] },
-  stage: { n: "Musicals, plays, operas and ballets", count: 1757, min: 6, person: 0, f: ["Writer", "Composer"] },
+  stage: { n: "Musicals, plays, operas and ballets", count: 3648, min: 3, person: 0, f: ["Writer", "Composer"] },
   web: { n: "Web videos, web series and memes", count: 1159, min: 2, person: 0, f: ["Creator", "Platform"] },
   videogame: { n: "Video games", count: 17069, min: 4, person: 0, f: ["Developer", "Publisher", "Platform", "Series"] },
   tabletop: { n: "Board, card and role-playing games", count: 4795, min: 1, person: 0, f: ["Designer", "Publisher"] },
