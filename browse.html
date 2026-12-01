@@ -14,9 +14,11 @@
 <body data-page="browse">
 <main>
   <section class="bhero" id="bhero">
+    <nav class="crumb" id="crumb" aria-label="Breadcrumb"></nav>
     <p class="kicker" id="bkick">Browse</p>
     <h1 id="btitle">Browse</h1>
     <p class="lead" id="blead"></p>
+    <nav class="gnav" id="gnav" aria-label="All groups"></nav>
     <nav class="ktabs" id="ktabs" aria-label="Other kinds in this group"></nav>
   </section>
   <div class="blayout">
@@ -32,6 +34,7 @@
         <select id="sort" aria-label="Sort"><option value="s">Best known first</option><option value="n">A to Z</option><option value="-y">Newest first</option><option value="y">Oldest first</option><option value="f">Most followers</option></select>
         <label class="chk"><input type="checkbox" id="pics"> Only with pictures</label>
       </div>
+      <div class="letters" id="letters" aria-label="Filter by first letter"></div>
       <div class="active" id="active"></div>
       <p class="count" id="count"></p>
       <div class="grid" id="grid"></div>
