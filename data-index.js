@@ -2,7 +2,7 @@
 const MEDIA_TYPES = {
   book: { n: "Books", count: 14653, min: 5, person: 0, f: ["Author", "Publisher", "Series"] },
   comic: { n: "Comics and manga", count: 5046, min: 3, person: 0, f: ["Author", "Publisher", "Series"] },
-  press: { n: "Newspapers and magazines", count: 1124, min: 10, person: 0, f: ["Publisher"] },
+  press: { n: "Newspapers and magazines", count: 4140, min: 5, person: 0, f: ["Publisher"] },
   film: { n: "Movies", count: 37426, min: 8, person: 0, f: ["Director", "Studio", "Franchise", "Based on"] },
   tv: { n: "TV series", count: 15597, min: 5, person: 0, f: ["Creator", "Network", "Studio", "Franchise"] },
   stage: { n: "Musicals, plays, operas and ballets", count: 3648, min: 3, person: 0, f: ["Writer", "Composer"] },

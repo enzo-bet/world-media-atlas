@@ -99,19 +99,19 @@ window.MEDIA_TOP = {
   ],
   "press": [
 ["The New York Times",9684,1851,"The New-York Daily Times first issue.jpg","The New York Times",125,"",4710000,"United States","","The New York Times Company|A. G. Sulzberger"],
-["The Guardian",11148,1821,"The Guardian Building Window in London.JPG","The Guardian",111,"",10878171,"United Kingdom","","Guardian Media Group|Guardian News and Media Ltd."],
-["Forbes",25161472,1917,"Forbes building in NYC.jpg","Forbes",106,"",1860000,"United States","","Forbes"],
-["Guinness World Records",41675,1955,"6764 Guinness.JPG","Guinness World Records",105,"",13200000,"United Kingdom","reference work",""],
+["The Guardian",11148,1821,"The Guardian Building Window in London.JPG","The Guardian",111,"",10878171,"United Kingdom","","Guardian News and Media Ltd.|Guardian Media Group"],
+["Forbes",25161472,1917,"","Forbes",106,"",1860000,"United States","","Forbes"],
+["Guinness World Records",41675,1955,"","Guinness World Records",105,"",13200000,"United Kingdom","reference work","Guinness World Records Limited"],
 ["Time",43297,1923,"Time Magazine - first cover.jpg","Time (magazine)",100,"",19457207,"United States","","Marc Benioff|Time USA, LLC"],
-["The Washington Post",166032,1877,"Washingtonpost.JPG","The Washington Post",97,"",2800000,"United States","","Fred Ryan|Jeff Bezos"],
+["The Washington Post",166032,1877,"Washingtonpost.JPG","The Washington Post",97,"",2800000,"United States","","Jeff Bezos|Fred Ryan"],
 ["The Times",50008,1785,"The Times - Argentine Capture of the Falkland Islands 1821.jpg","The Times",89,"",1768821,"United Kingdom","","The Amalgamated Press|News Corporation|News UK|Times Media"],
 ["The Wall Street Journal",164746,1889,"The Wall Street Journal first issue.jpg","The Wall Street Journal",86,"",20476651,"United States","","Dow Jones & Company"],
 ["Playboy",150820,1953,"Playboy logo.svg","Playboy",81,"",1577753,"United States","pornographic film","PLBY Group"],
-["Billboard",485240,1894,"Billboard02 10thAnniv.jpg","Billboard (magazine)",79,"",14113306,"United States","",""],
+["Billboard",485240,1894,"Billboard02 10thAnniv.jpg","Billboard (magazine)",79,"",14113306,"United States","","Penske Media Corporation"],
 ["The Economist",180089,1843,"The Economist Cover (Aug 1, 2020).jpg","The Economist",77,"",27189534,"United Kingdom","news magazine","The Economist Group"],
-["Le Monde",12461,1944,"EmbeTattoohand1968.jpg","Le Monde",74,"",10572526,"France","","Groupe Le Monde|Louis Dreyfus|Jérôme Fenoglio|Societe Editrice Du Monde"],
-["Rolling Stone",33511,1967,"RS 500 Front Cover.jpg","Rolling Stone",72,"",6380687,"United States","",""],
-["Pravda",183644,1912,"Газета «Правда». 1912, №01.pdf","Pravda",70,"",0,"Russia|Soviet Union","","Communist Party of the Russian Federation"]
+["Le Monde",12461,1944,"EmbeTattoohand1968.jpg","Le Monde",74,"",10572526,"France","","Louis Dreyfus|Groupe Le Monde|Jérôme Fenoglio|Societe Editrice Du Monde"],
+["Rolling Stone",33511,1967,"RS 500 Front Cover.jpg","Rolling Stone",72,"",6380687,"United States","","Penske Media Corporation"],
+["Pravda",183644,1912,"","Pravda",70,"",0,"Russia|Soviet Union","","Communist Party of the Russian Federation"]
   ],
   "radio": [
 ["Ö3 Austria Top 40",293628,0,"Ö3 Austria Top 40.png","Ö3 Austria Top 40",43,"",0,"","","" ,""],
