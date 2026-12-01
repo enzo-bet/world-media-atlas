@@ -16,5 +16,14 @@ const MEDIA_TYPES = {
   youtuber: { n: "YouTubers", count: 16270, min: 6, person: 1, f: [] },
   streamer: { n: "Twitch streamers", count: 904, min: 3, person: 1, f: [] },
   website: { n: "Websites and apps", count: 1337, min: 8, person: 0, f: ["Owner", "Developer"] },
-  character: { n: "Fictional characters", count: 3633, min: 8, person: 0, f: ["Creator", "Appears in", "Franchise", "Universe"] }
+  character: { n: "Fictional characters", count: 3633, min: 8, person: 0, f: ["Creator", "Appears in", "Franchise", "Universe"] },
+  singer: { n: "Singers and musicians", count: 660, min: 70, person: 1, f: ["Genre", "Label", "Instrument"] },
+  band: { n: "Bands", count: 494, min: 35, person: 0, f: ["Label", "Members"] },
+  actor: { n: "Actors", count: 796, min: 75, person: 1, f: ["Notable work", "Awards"] },
+  director: { n: "Film directors", count: 1337, min: 40, person: 1, f: ["Notable work", "Movement", "Awards"] },
+  writer: { n: "Writers", count: 1584, min: 70, person: 1, f: ["Notable work", "Movement", "Genre"] },
+  comicartist: { n: "Comic artists and mangaka", count: 173, min: 25, person: 1, f: ["Notable work"] },
+  gamedesigner: { n: "Game designers", count: 62, min: 12, person: 1, f: ["Notable work", "Employer"] },
+  painter: { n: "Painters and artists", count: 488, min: 50, person: 1, f: ["Movement", "Notable work"] },
+  sculpture: { n: "Sculptures and monuments", count: 169, min: 18, person: 0, f: ["Artist", "Place", "Made of"] }
 };
