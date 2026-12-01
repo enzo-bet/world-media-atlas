@@ -12,7 +12,7 @@ const MEDIA_TYPES = {
   album: { n: "Music albums", count: 14647, min: 7, person: 0, f: ["Artist", "Label"] },
   song: { n: "Songs", count: 6698, min: 8, person: 0, f: ["Artist", "Label", "Album"] },
   podcast: { n: "Podcasts", count: 247, min: 2, person: 0, f: ["Host", "Network"] },
-  radio: { n: "Radio shows", count: 236, min: 3, person: 0, f: ["Network", "Creator"] },
+  radio: { n: "Radio shows", count: 3799, min: 1, person: 0, f: ["Network", "Creator"] },
   youtuber: { n: "YouTubers", count: 16270, min: 6, person: 1, f: [] },
   streamer: { n: "Twitch streamers", count: 904, min: 3, person: 1, f: [] },
   website: { n: "Websites and apps", count: 454, min: 20, person: 0, f: ["Owner", "Developer"] },

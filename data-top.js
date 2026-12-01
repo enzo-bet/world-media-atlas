@@ -119,15 +119,15 @@ window.MEDIA_TOP = {
 ["Guiding Light",1145764,1937,"Guiding Light final logo.jpg","Guiding Light",29,"",0,"United States","soap opera","CBS" ,"Irna Phillips"],
 ["The Goon Show",168718,1951,"","The Goon Show",27,"",0,"United Kingdom","","BBC Home Service" ,""],
 ["A State of Trance",461856,2001,"A State of Trance logo.svg","A State of Trance",25,"",930000,"Netherlands","","" ,""],
-["Dansk Melodi Grand Prix",604109,1957,"~DR logo.svg","Dansk Melodi Grand Prix",21,"",33500,"Kingdom of Denmark","","" ,"DR"],
-["Kōhaku Uta Gassen",257913,1951,"NHK Kouhaku logo 2021.png","Kōhaku Uta Gassen",21,"",712544,"Japan","music program|sketch show","NHK General TV|NHK Radio 1" ,""],
-["Mega Top 30",2203994,1969,"~3FM Parkpop 25juni2006.jpg","Mega Top 30",19,"",0,"Netherlands","","" ,""],
-["Japan Record Awards",241257,1959,"Logo Japan Record Awards.jpg","Japan Record Awards",19,"",0,"Japan","","TBS Television" ,""],
+["Dansk Melodi Grand Prix",604109,1957,"~DR logo.svg","Dansk Melodi Grand Prix",21,"",33500,"Kingdom of Denmark","","" ,"DR|Danmarks Radio"],
+["Kōhaku Uta Gassen",257913,1951,"NHK Kouhaku logo 2021.png","Kōhaku Uta Gassen",21,"",712544,"Japan","sketch show|music program","NHK General TV|NHK Radio 1" ,""],
+["日本レコード大賞",241257,1959,"Logo Japan Record Awards.jpg","Japan Record Awards",19,"",0,"Japan","","TBS Television" ,""],
+["Mega Top 30",2203994,1969,"~3FM Parkpop 25juni2006.jpg","Mega Top 30",19,"",0,"Netherlands","","NPO 3FM" ,""],
 ["Wehrmachtbericht",700591,0,"Bundesarchiv Bild 183-B00548, Berlin, PK-Führer bei Joseph Goebbels.jpg","Wehrmachtbericht",18,"",0,"Germany","","" ,""],
-["A History of the World in 100 Objects",386376,2013,"A history of the world in 100 objects book cover.jpg","A History of the World in 100 Objects",15,"",0,"","History of X in 100 Objects","" ,"BBC Radio 4|British Museum"],
+["A History of the World in 100 Objects",386376,2013,"A history of the world in 100 objects book cover.jpg","A History of the World in 100 Objects",15,"",0,"","History of X in 100 Objects","" ,"British Museum|BBC Radio 4"],
 ["Fireside chats",1723090,0,"FDR-March-12-1933.jpg","Fireside chats",14,"",0,"United States","","" ,""],
-["Radio calisthenics",957396,1928,"TOKYO - Ueno Park. (44690927411).jpg","Radio calisthenics",12,"",0,"Japan","sports program","NHK Radio 1|NHK World Radio Japan|NHK Radio 2" ,""],
-["Radio Orange",832241,1940,"Koningin Wilhelmina Radio Oranje II.jpg","Radio Oranje",12,"",0,"United Kingdom","","BBC World Service" ,""]
+["Nuntii Latini",729209,1989,"~Yleisradion Iso Paja.jpg","Nuntii Latini",12,"",0,"Finland","","Yle" ,""],
+["Radio calisthenics",957396,1928,"TOKYO - Ueno Park. (44690927411).jpg","Radio calisthenics",12,"",0,"Japan","sports program","NHK Radio 2|NHK World Radio Japan|NHK Radio 1" ,""]
   ],
   "song": [
 ["Gangnam Style",890,2012,"NASA Gangnam Style dance.gif","Gangnam Style",77,"",0,"","K-pop","Psy" ,"YG Entertainment" ,""],
