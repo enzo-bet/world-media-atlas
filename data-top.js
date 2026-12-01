@@ -2,17 +2,17 @@
 window.MEDIA = window.MEDIA || {};
 window.MEDIA_TOP = {
   "album": [
-["Sgt. Pepper's Lonely Hearts Club Band",169226,1967,"Sgt. Pepper's Lonely Hearts Club Band album art.jpg","Sgt. Pepper's Lonely Hearts Club Band",81,"",0,"United Kingdom","baroque pop|art rock|psychedelic rock|symphonic rock|music hall","The Beatles" ,"Parlophone|Capitol Records"],
+["Sgt. Pepper's Lonely Hearts Club Band",169226,1967,"Sgt. Pepper's Lonely Hearts Club Band album art.jpg","Sgt. Pepper's Lonely Hearts Club Band",81,"",0,"United Kingdom","baroque pop|art rock|symphonic rock|psychedelic rock|music hall","The Beatles" ,"Capitol Records|Parlophone"],
 ["Abbey Road",173643,1969,"The Beatles Abbey Road album cover.jpg","Abbey Road",67,"",0,"","rock music","The Beatles" ,"Apple Records"],
-["Thriller",44320,1982,"Thrillerlog.png","Thriller (album)",66,"",0,"","rock music|pop music|new wave|funk|contemporary R&B|post-disco","Michael Jackson" ,"Epic Records"],
-["A Night at the Opera",193477,1975,"~Queen A Night At The Opera (1975 Elektra publicity photo 02).jpg","A Night at the Opera (Queen album)",66,"",0,"United Kingdom","rock music|opera|pop music|heavy metal music|progressive rock|hard rock","Queen" ,"Parlophone|EMI"],
+["Thriller",44320,1982,"Thrillerlog.png","Thriller (album)",66,"",0,"","rock music|pop music|funk|contemporary R&B|new wave|post-disco","Michael Jackson" ,"Epic Records"],
+["A Night at the Opera",193477,1975,"~Queen A Night At The Opera (1975 Elektra publicity photo 02).jpg","A Night at the Opera (Queen album)",66,"",0,"United Kingdom","opera|pop music|rock music|heavy metal music|progressive rock|hard rock","Queen" ,"Parlophone|EMI"],
 ["The Dark Side of the Moon",150901,1973,"Label Pink Floyd Dark.JPG","The Dark Side of the Moon",65,"",0,"United Kingdom","progressive rock","Pink Floyd" ,"Harvest"],
-["The Fame",131182,2008,"Gaga Fame Logo.png","The Fame",61,"",0,"","dance-pop|electropop|synth-pop","" ,"KonLive Distribution|Interscope Records"],
+["The Fame",131182,2008,"Gaga Fame Logo.png","The Fame",61,"",0,"","electropop|dance-pop|synth-pop","Lady Gaga" ,"Interscope Records|KonLive Distribution"],
 ["The Beatles",3295515,1968,"TheBeatles68LP.jpg","The Beatles (album)",60,"",0,"","rock music|hard rock|psychedelic rock|folk rock|British blues","The Beatles" ,"Apple Records"],
 ["Please Please Me",181826,1963,"Parlophone LP PMC 1202.jpg","Please Please Me",60,"",0,"","rock and roll|pop music|beat music","The Beatles" ,"Parlophone"],
-["Let It Be",199585,1970,"The Beatles - Let It Be.png","Let It Be (album)",59,"",0,"","blues|rock music|rhythm and blues","The Beatles" ,"Apple Records"],
-["A Hard Day's Night",182518,1964,"~Beatles ad 1965 just the beatles crop.jpg","A Hard Day's Night (album)",58,"",0,"","rock and roll|pop rock","The Beatles" ,"Parlophone"],
+["Let It Be",199585,1970,"","Let It Be (album)",59,"",0,"","blues|rock music|rhythm and blues","The Beatles" ,"Apple Records"],
 ["Revolver",185121,1966,"~Beatles ad 1965 just the beatles crop.jpg","Revolver (Beatles album)",58,"",0,"","rock and roll|rock music|progressive rock|psychedelic rock","The Beatles" ,"Parlophone"],
+["A Hard Day's Night",182518,1964,"~Beatles ad 1965 just the beatles crop.jpg","A Hard Day's Night (album)",58,"",0,"","rock and roll|pop rock","The Beatles" ,"Parlophone"],
 ["With the Beatles",182389,1963,"~Beatles ad 1965 just the beatles crop.jpg","With the Beatles",57,"",0,"","rock and roll|rock music|beat music","The Beatles" ,"Capitol Records|Parlophone"],
 ["Queen",193490,1973,"LP Label Queen.jpg","Queen (Queen album)",57,"",0,"","rock music|heavy metal music|hard rock|progressive rock","Queen" ,"EMI"],
 ["Help!",201816,1965,"~Beatles ad 1965 just the beatles crop.jpg","Help!",56,"",0,"","rock music|folk rock|pop rock","The Beatles" ,"Parlophone"]
