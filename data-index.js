@@ -11,10 +11,10 @@ const MEDIA_TYPES = {
   tabletop: { n: "Board, card and role-playing games", count: 4795, min: 1, person: 0, f: ["Designer", "Publisher"] },
   album: { n: "Music albums", count: 14647, min: 7, person: 0, f: ["Artist", "Label"] },
   song: { n: "Songs", count: 6698, min: 8, person: 0, f: ["Artist", "Label", "Album"] },
-  podcast: { n: "Podcasts", count: 247, min: 2, person: 0, f: ["Host", "Network"] },
+  podcast: { n: "Podcasts", count: 1496, min: 1, person: 0, f: ["Host", "Network"] },
   radio: { n: "Radio shows", count: 3799, min: 1, person: 0, f: ["Network", "Creator"] },
   youtuber: { n: "YouTubers", count: 16270, min: 6, person: 1, f: [] },
   streamer: { n: "Twitch streamers", count: 904, min: 3, person: 1, f: [] },
   website: { n: "Websites and apps", count: 1337, min: 8, person: 0, f: ["Owner", "Developer"] },
-  character: { n: "Fictional characters", count: 3612, min: 8, person: 0, f: ["Creator", "Appears in", "Franchise", "Universe"] }
+  character: { n: "Fictional characters", count: 3633, min: 8, person: 0, f: ["Creator", "Appears in", "Franchise", "Universe"] }
 };
