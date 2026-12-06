@@ -67,10 +67,11 @@
     if (!m) { document.body.insertAdjacentHTML("beforeend", `<div id="dmodal" class="dmodal" hidden role="dialog" aria-modal="true"><div class="dpanel"><button type="button" class="dclose" aria-label="Close">×</button><div id="dbody"></div></div></div>`); m = document.getElementById("dmodal");
       m.addEventListener("click", e => { if (e.target === m || e.target.closest(".dclose")) close(); }); document.addEventListener("keydown", e => { if (e.key === "Escape" && !m.hidden) close(); }); }
     document.getElementById("dbody").innerHTML = `<div class="dgrid"><div class="dpic"><span class="cover" style="--h:${hue(x[0])}"><span>${K[1]}</span><b>${esc(x[0])}</b></span>${x[3] ? `<img src="${commons(x[3], 640)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</div>
-      <div><p class="kicker">${K[1]} ${esc(info.n || K[0])}</p><h2>${esc(x[0])}</h2>${rows}<div class="links">${links(k, x)}</div>
+      <div><p class="kicker">${K[1]} ${esc(info.n || K[0])}</p><h2>${esc(x[0])}</h2>${x[4] ? `<div class="dabout" id="dabout"><p class="muted">Loading the Wikipedia text…</p></div>` : ""}${rows}<div class="links">${links(k, x)}</div>
       ${x[3] ? `<p class="muted" style="font-size:11.5px;margin-top:10px">${isBy(x[3]) ? `<b>Picture of the ${(BYWHO[k] || "creator").toLowerCase()}, not of this title.</b> ` : ""}Picture: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x[3].replace(/^~/, ""))}" target="_blank" rel="noopener">${esc(x[3].replace(/^~/, ""))}</a> (Wikimedia Commons, free licence)</p>` : ""}
       <p class="muted" style="font-size:11.5px">Facts from <a href="https://www.wikidata.org/wiki/Q${x[1]}" target="_blank" rel="noopener">Wikidata Q${x[1]}</a>; check the Wikipedia article for sources.</p></div></div>`;
     m.hidden = false; document.body.classList.add("modal-open");
+    if (window.WIKITEXT && x[4]) WIKITEXT.render(document.getElementById("dabout"), k, x[1], wikiUrl(x), x[4], () => document.querySelector("#dbody h2").textContent === x[0]);
     function close() { m.hidden = true; document.body.classList.remove("modal-open"); }
   }
   // clicking any card opens its detail window
