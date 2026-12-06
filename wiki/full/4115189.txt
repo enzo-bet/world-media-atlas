@@ -1,0 +1,14 @@
+This page exists for the sole reason for tests and demos regarding language links and data on the Wikidata Sandbox.
+Among other things it allows users to make link-addition/removal test edits. If you've been linked to this page from the Wikidata Sandbox, understand that you should feel free to remove or change the link here – it will be re-added when you're done with your test edits. (Note, though, that the software will prevent you from changing the link to any nonexistent titles, or to any articles that are already on Wikidata... try linking to userpages, which as a rule aren't put on Wikidata, or to anything else excluded under Wikidata's notability policy.) 
+It is a sandbox for only Wikidata. For other uses, please see Wikipedia:Sandbox; for your own sandbox, please see Special:MyPage/sandbox.
+For actual use of Wikidata phase 2 on this wiki, see Wikipedia:Requests for comment/Wikidata Phase 2.
+Note that the external links on the right link to Special:ExpandTemplates with the content box prefilled; to make it work, fill in the context title "Wikipedia:Wikidata/Wikidata Sandbox" also.
+
+For checking a property of another item than the Sandbox, use the link on the right to the Special:ExpandTemplates page and put the page name, e.g. "Germany" in the context title box:
+
+See also:
+
+d:Wikidata:Notes/Inclusion syntax
+
+The image (P18) referenced in the linked Wikidata Item:
+.

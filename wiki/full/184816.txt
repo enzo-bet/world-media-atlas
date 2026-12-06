@@ -1,0 +1,73 @@
+The Sims is a 2000 social simulation video game developed by Maxis and published by Electronic Arts. Designed by Will Wright, the game allows players to create and control virtual people called Sims, build and furnish homes, and manage the Sims' needs, relationships, careers, and household finances. Its open-ended gameplay has no fixed win condition.
+Wright conceived the game after his work on the SimCity series. The project drew on architecture and design theory, including Christopher Alexander's A Pattern Language, and began as an architecture-oriented simulation before the development team shifted its focus toward the simulated people themselves. Seven expansion packs were released between 2000 and 2003.
+The Sims received widespread critical acclaim and became a major commercial success. In 2002, Electronic Arts announced that it had surpassed Myst as the best-selling PC game at the time, with more than 6.3 million copies sold worldwide; by September 2004, combined sales of the game and its expansions had passed 41 million units. It won several Game of the Year awards and has been cited as one of the most influential video games of all time. It was followed by The Sims 2 (2004), The Sims 3 (2009), and The Sims 4 (2014). Electronic Arts re-released the game for modern Windows PCs in 2025 as The Sims Legacy Collection.
+
+
+== Gameplay ==
+The Sims is an artificial life game built around simulated characters who respond to needs, objects, and other Sims. Although Sims can act autonomously when free will is enabled, the player usually directs their actions, manages their household, and decides how they develop relationships, skills, careers, and homes. Because the game has no fixed win condition, it can be played indefinitely and has been described as more like a toy than a traditional game.
+Sims are influenced by the player to interact with objects or other Sims. Sims may receive guests at their home lot, invited or not, from other playable lots, or from unhoused non-player character (NPC) Sims. If enabled in the game's options, Sims have a certain amount of free will, allowing them to autonomously interact with their world; however, the player can override most of these autonomous actions by canceling them in the action queue at the top of the screen. Unlike the simulated environments in games such as SimCity, SimEarth, or SimLife, Sims are not fully autonomous. They are unable to take certain actions without specific commands, such as paying bills, finding a job, exercising, and conceiving children. Sims communicate in a fictional language called Simlish, which is mostly composed of blowing raspberries and saying nonsense.
+
+The player can make decisions about time spent in skill development, such as exercise, reading, creativity, and logic by adding activities to Sims' daily agenda. Daily needs such as hygiene and eating can and must also be scheduled. Although Sims can autonomously perform these actions, they may not prioritize them effectively and can suffer consequences for neglecting their own needs. In addition, Sims must maintain balanced budgets and usually supplement an income by obtaining a job. Sims may earn promotions by fulfilling skills and maintaining friendships with others for each level, which lead to new job titles, increased wages, and different work hours. Alternatively, Sims may create and sell various artwork and items at home.
+
+Although there is no final objective, several failure states exist in The Sims. Sims can die if their needs are neglected or after accidents, and deaths are represented in-game by an urn or tombstone. Sims can also permanently leave a household after conflict, children can be sent to military school after prolonged poor grades, and neglected babies can be removed by a social care worker.
+
+
+=== Building tools ===
+In Live mode, the player controls Sims directly, while Build and Buy modes pause time and allow the player to construct, renovate, and furnish lots. When the game begins, each family starts with 20,000 simoleons, regardless of its number of members. These funds can be used to purchase a small house or vacant lot on the neighborhood screen. After purchasing a lot, the player may construct or remodel a house in Build mode or purchase and move furniture in Buy mode. Architectural elements and furnishings follow a square-tile system in which items must be placed on tiles. Walls and fences extend along the edge of a tile and can follow the edge of the tile or cross it diagonally, but furniture items cannot be placed on either side of a crossed tile. The base game contains more than 150 items, including furniture and architectural elements.
+The building system originated in the game's early design as an architecture simulator, in which the Sims existed mainly to evaluate houses. During development, the team decided that the Sims were more interesting than originally anticipated and expanded their role in the game. Players can purchase objects in eight broad categories: seating, surfaces, decorations, electronics, appliances, plumbing, lighting, and miscellaneous.
+
+
+== Development ==
+The original inspiration for The Sims was Christopher Alexander's 1977 book on architecture and urban design, A Pattern Language. Game designer Will Wright was inspired by the book's focus on functionality in architecture, as Alexander based his design principles on structural usability rather than aesthetic values. Wright wanted to create a simulation game about enabling human behavior and interaction through design. Scott McCloud's 1993 book Understanding Comics became a big influence on the design of The Sims later on, as it advocates a certain type of "collaboration" between designer and consumer and outlines the value of abstraction for getting readers or players involved with a story.
+Will Wright started working on The Sims after releasing SimAnt in 1991. It was during that same year that he lost his home during the Oakland firestorm of 1991, and he incorporated his experience of rebuilding his life into the game; however, the game's concept was very poorly received by a focus group, so Wright had difficulty getting the project off the ground. He managed to convince his company to let him work on the project (codenamed "Project X" at the time) in the background while developing SimCity 2000 and SimCopter. He was lent one programmer for the project, Jamie Doornbos, who went on to become the lead programmer for The Sims. During the first few years of the project, Wright and Doornbos were primarily developing an open-ended system of character behavior. As the project continued, Wright found that the social aspect of the game turned out to be highly engaging, and the team started to focus more on the characters of the game, such as by letting Sims visit one another's houses and by implementing long-term relationships.
+Wright has mentioned playing Little Computer People and receiving valuable feedback on The Sims from several people involved with the game including its designer, Rich Gold. A demo of the game was presented at the 1999 Electronic Entertainment Expo. During a demonstration for the press, two female characters at an in-game wedding fell in love and kissed each other. After the event, the relationship mechanics were further modified so the character's sexual orientation was determined depending on the player's actions. The Sims uses a combination of 3D and 2D graphics techniques. The Sims themselves are rendered in 3D, whereas the house and all its objects are pre-rendered and displayed dimetrically. For the game's Japanese release, the game was renamed to SimPeople (シムピープル) to match the naming conventions of the other Sim games from Maxis.
+
+
+=== Music ===
+The game music was composed by Jerry Martin, Marc Russo, Kirk R. Casey, and Dix Bruce, with additional participation from jazz pianist John R. Burr for the songs used in the game's Build Mode. The game disc contains 37 tracks, of which 15 were published in 2007 as an official soundtrack album. Most of the tracks contain no vocals, but some of them feature Simlish lyrics.
+In later commentary, Alex Robert Ross of Vice highlighted the soundtrack's use of new age and jazz piano, particularly the Build Mode music.
+
+
+=== Modding support ===
+The Sims is credited with opening modding to a new demographic by making the game accessible to "casual modders". The game was designed to make user-created content, also known as custom content, easy to add, and Wright stated that he wanted to put players in the design role. Maxis released modding tools for The Sims before the game itself, resulting in a suite of fan-created mods being available at launch.
+
+
+== Release ==
+
+
+=== Expansion packs ===
+The Sims had a total of seven expansion packs released during its original release cycle. Each expansion generally added new items, neighborhoods, characters, skins, and features.
+
+
+=== Editions and compilations ===
+
+
+=== Expansion-only compilations ===
+
+
+=== Legacy Collection ===
+On January 31, 2025, Electronic Arts re-released the game for Windows 10 and 11 as The Sims Legacy Collection through the EA app, Epic Games Store, and Steam. The collection includes the base game and all seven expansion packs: Livin' Large, House Party, Hot Date, Vacation, Unleashed, Superstar, and Makin' Magic.
+The re-release received criticism from players for technical problems, with PC Gamer reporting complaints about crashes, bugs, user-interface scaling, and limited modernization; EA subsequently released patches addressing stability, performance, display, input, and window-management issues.
+
+
+== Reception ==
+
+
+=== Critical reception ===
+
+The Sims received "universal acclaim" according to review aggregator Metacritic, which assigned the game a score of 92/100. The game received praise for its open-ended gameplay allowing players to choose their own goals and objectives, as well as its sound design, "crisp" graphics, and humor. Reviewers positively compared The Sims to Maxis' 1999 title SimCity 3000. GameSpot scored the game 9.1/10, describing it as "highly detailed". IGN gave the game a score of 9.5/10, and praised its easy-to-use user interface. Jeff Lundrigan reviewed the PC version of the game for Next Generation, rating it four stars out of five and saying: "Do not miss. Run do not walk. And set aside lots of time."
+Will Wright, the game's designer, said the game has been a success in many ways—attracting casual gamers and female gamers (the latter making up almost 60% of players). In 2012, the game was one of 14 video games selected by the Museum of Modern Art as the basis for an intended collection of 40 games. The PlayStation 2, Xbox, and GameCube ports received scores ranging from 81.05% to 85.80% on GameRankings.
+
+
+=== Sales ===
+The Sims was released on February 4, 2000, and became a best-seller shortly after launch. In the United States, it was the best-selling computer game of 2000, with domestic sales of 1.77 million units and revenues of $72.9 million. It remained the country's No. 1 computer title in 2001, when it sold an additional 1.48 million units and earned another $60.4 million in revenue. In 2002, The Sims became the top-selling PC game in history at the time, displacing Myst by selling more than 6.3 million copies worldwide.
+By September 2004, the game and its expansions had sold 41 million copies worldwide. By July 2006, the console versions of The Sims series had sold a combined 3.5 million units in the United States. Next Generation ranked The Sims as the 45th highest-selling game launched for the PlayStation 2, Xbox, or GameCube between January 2000 and July 2006 in the United States. A 2008 Eurogamer retrospective estimated that the original game had sold more than 50 million copies worldwide, or about 70 million copies when expansion packs were included.
+
+
+=== Awards and recognition ===
+The Sims has won numerous awards, including GameSpot's "Game of the Year Award" for 2000. During the 3rd Annual Interactive Achievement Awards (since 2013 known as the D.I.C.E. Awards), The Sims won "Game of the Year", "Outstanding Achievement in Game Design", and "Outstanding Achievement in Game Play Engineering" (along with nominations for "Computer Family Entertainment Title of the Year" and "Outstanding Achievement in Art Direction"). Game Informer ranked it the 80th best game ever made in its 100th issue in 2001. In 2005, The Sims was inducted into GameSpot's list of the greatest games of all time. In 2016, The Strong National Museum of Play inducted The Sims to its World Video Game Hall of Fame. In August 2016, The Sims placed 31st on Time's "50 Best Video Games of All Time" list. In 2019, it was ranked 17th on The Guardian's "50 Best Video Games of the 21st Century" list.
+
+
+== Sequels and legacy ==
+
+The Sims was followed by the sequels The Sims 2 (2004), The Sims 3 (2009), and The Sims 4 (2014). The console versions of The Sims were each followed by a sequel, The Sims Bustin' Out (2003), and a spin-off game, The Urbz: Sims in the City (2004). These versions incorporate some features of later PC expansion packs, and Bustin' Out adds a multiplayer mode supporting two simultaneous players. When completing the game, Will Wright dedicated The Sims to the late Danielle Bunten Berry, an influential trans game designer known for her innovation and contributions to multiplayer gaming.

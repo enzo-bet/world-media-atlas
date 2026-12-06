@@ -1,0 +1,124 @@
+Chess.com is an internet chess server. The largest chess platform in the world, the site operates on a freemium model in which some features are available for free, and others are available with a subscription. Users can play live online chess against other users in daily, rapid, blitz, or bullet time controls, with a number of chess variants available. Additionally, the platform offers play against chess engines, computer analysis, chess puzzles, and teaching resources.
+According to Chess.com, they reached 250 million members around February 27, 2026, and had about 11 million daily active users as of April 2023. Chess.com has hosted online tournaments, including Titled Tuesdays, the PRO Chess League, the Speed Chess Championships, PogChamps, Online Chess Olympiads, and computer vs computer events. The site has 292.5 million members as of November 19, 2026.
+
+
+== History ==
+
+
+=== Founding ===
+The domain Chess.com was set up in 1995 by Aficionado, a company based in Berkeley, California, to sell Chess Mentor, a chess-tutoring app. In 2005, Internet entrepreneur Erik Allebest and partner Jarom "Jay" Severson, who met as undergraduate students at Brigham Young University, bought the domain name, and Aficionado moved to chessmentor.com. Erik and Jay assembled a team of software developers to redevelop the site as a chess portal. The site was relaunched in 2007 with heavy campaigning and promotion on social media.
+Two years later, Chess.com acquired a similar chess social networking site, chesspark.com. In October 2013, it acquired the Amsterdam-based website chessvibes.com, a chess news site founded and operated by Dutch chess journalist Peter Doggers. Chessvibes continued to cover chess tournaments in a digital setting.
+
+
+=== Growth in the 2010s ===
+In 2014, the site announced that over a billion live games had been played on the site, including 100 million correspondence games. In January 2016, Chess.com announced a two-year overhaul of its "v3" interface. The site introduced features including computer analysis of games, and the chess variants crazyhouse, three-check chess, king of the hill, chess960, atomic and bughouse. In June 2017, the 2,147,483,647th (231-1) game was played. This caused the app to stop working on 32-bit Apple iOS devices because the number was too large to be represented in device storage.
+In May 2018, Chess.com acquired the commercial chess engine Komodo, which held an Elo rating of 3300+, third behind Stockfish and Houdini. The Komodo team also announced the addition of the probabilistic method of Monte Carlo tree search machine learning, the same methods used by the recent chess projects AlphaZero and Leela Chess Zero.
+In November 2020, Chess.com acquired the rights to broadcast the World Chess Championship 2021, which is broadcast on live-streaming platform Twitch.
+
+
+=== Response to the Russian invasion of Ukraine ===
+In response to the 2022 Russian invasion of Ukraine, Chess.com published two articles that were critical of the invasion and replaced Russian and Belarusian flags with grey flags that linked to these articles. In retaliation, Chess.com was blocked in Russia. The site blocked Sergey Karjakin, Russian (formerly Ukrainian) grandmaster, over his support for the invasion, and Karjakin in turn supported Russia's block of the website.
+
+
+=== Chess cheating controversy ===
+
+In September 2022, Chess.com was involved in a controversy regarding cheating in professional chess games. A controversy erupted with accusations by grandmaster Magnus Carlsen against grandmaster Hans Niemann. Chess.com banned Niemann from their site after he defeated Carlsen at the Sinquefield Cup. Chess.com leaked their email correspondence with grandmaster Maxim Dlugy whose account had been closed by Chess.com after they had been flagged for fair play violations. In August 2023, a US District Court judge dismissed the lawsuit filed by Hans Niemann. In the same month, Chess.com settled with Niemann, agreeing to reinstate him on the platform.
+
+
+=== Chess.com Global Championship ===
+In November 2022, the Chess.com Global Championship was inaugurated with a $1,000,000 prize pool. Eight players that advanced from the CGC Knockout competed for a $500,000 total prize fund and Global Champion title in the finals taking place in Toronto, Canada. Wesley So became the first Chess.com Global Champion, defeating Nihal Sarin in the finals with a match score of 4.5–1.5.
+
+
+=== Torch ===
+Torch is a closed-source chess engine created by Chess.com. Torch has finished second in several Chess.com Computer Chess Championship events, only behind Stockfish in each case.
+The team behind Torch is composed of Andrew Grant (author of Ethereal), Finn Eggers and Kim Kåhre (authors of Koivisto), Jay Honnold (author of Berserk), and Michael Whiteley and Dietrich Kappe (current authors of Dragon). The former authors of Dragon, Mark Lefler and Larry Kaufman, are advisors on this project. The development of Torch is supported by many open-source tools, including pytorch-nnue, Cutechess, and OpenBench. Torch developers have stated that the entire source code of Torch is original, with no code being used from any other engine.
+On June 19, 2024, Andrew Grant announced the focus of future Torch development as Chess.com power tool instead of Elo strength.
+
+
+== Subsidiary companies ==
+
+
+=== ChessKid.com ===
+
+Chess.com runs the subsidiary site ChessKid.com, intended primarily for chess players under the age of 13.
+ChessKid.com has run a yearly online championship called CONIC (the ChessKid Online National Invitational Championship), since 2012 which is recognized by the United States Chess Federation. According to David Petty, the event organizer in 2013, ChessKid has made agreements and partnerships with chess associations in schools. They have a long-term partnership with the NTCA (North Texas Chess Academy) which gives children access to online instructors.
+
+
+=== Play Magnus Group ===
+
+In August 2022, the Play Magnus Group accepted an offer to be acquired by Chess.com at a value of 800 million Norwegian krone (US$80,000,000 at the time). The Play Magnus Group owns brands and businesses including the chess server chess24, the mobile app Play Magnus, the Champions Chess Tour, and the chess improvement website Chessable. On December 16, 2022, the acquisition was officially closed. According to Dot Esports, the Play Magnus Group was unable to make a "sustainable profit" on anything but Chessable, and the merge left "no other realistic chess competitor" except the free, open-source website Lichess.
+
+
+== Tournaments and events ==
+
+
+=== Speed Chess Championship ===
+
+Chess.com has held the Speed Chess Championship annually since 2016, involving a single-elimination tournament featuring some of the world's best players including Magnus Carlsen and Hikaru Nakamura who have both won five championships.
+
+
+==== Tournament formula ====
+The most important elements of the tournament formula are
+
+16-player single-elimination bracket
+Matches of three segments: 90 minutes of 5+1, 60 minutes of 3+1, and 30 minutes of 1+1.
+The player with the most cumulative points at the end of the match wins.
+Games that start before the time for a segment runs out count toward the final score.
+Players can resign from the match within the last 10 minutes of the 1+1 segment, with the player's win percentage being capped at 35%.
+In case of equal number of points – tiebreaks:
+A four-game 1+1 match.
+A single bidding armageddon game with a base time of 5 minutes.
+
+
+==== Winners of Speed Chess Championships ====
+
+
+=== Daily Chess Championships ===
+
+
+==== Tournament formula ====
+The tournament starts on January 1 and depending on the number of participants, consists of 4 or 5 rounds. All players are divided into groups (up to 12 people), and only the winners advance to the next round. Players play in each round a maximum of 22 games simultaneously (with each opponent as White and Black), with a maximum of one day allocated for each move. It can therefore be considered a form of correspondence chess. The winner of the Championship is the player who accumulates the most points in the final round.
+
+
+==== Winners of Daily Chess Championships ====
+
+
+=== PRO Chess League ===
+
+
+==== Winners of PRO Chess League ====
+
+
+=== Titled Tuesday ===
+Titled Tuesday is an 11-round Swiss-system blitz chess tournament held every Tuesday, where all entrants must have a FIDE or national master title and their full legal name registered on their Chess.com account. The event started as a monthly 9 round tournament. The first edition was held on October 28, 2014 with a total prize fund of $1,000, including $500 for first place, which was won by Baadur Jobava. It became a weekly event on April 7, 2020 and permanently became 11 rounds on October 20, 2020. On February 1, 2022, the prize fund increased from $1600 to $2500, with $1000 for first place. Two events were also to be held every week instead of one.
+In June 2018, Chess.com held a special version of the tournament for which the winner would go on to participate in the Isle of Man International which had a prize fund of £144,000. Iranian GM Pouria Darini won the event.
+By August 28, 2024, Hikaru Nakamura had the most tournament wins since October 2020 with 77, followed by Magnus Carlsen with 20 wins, and Dmitry Andreikin with 17 wins. Other super grandmaster winners include Maxime Vachier-Lagrave, Alexander Grischuk, Alireza Firouzja, Wesley So, Ian Nepomniachtchi, and Fabiano Caruana.
+Until September 2025, games played were of the 3+1 format, meaning 3 minutes per player, with a 1-second increment—to be added each turn. Since 2 September 2025, the time control format was changed to 5+0, and the prize fund increased to a total of $3,000—with 1st, 2nd and 3rd place receiving $1,000, $750 and $350 respectively. In addition to the stand-alone "Top Woman" prize, the "Top 3 Streamers" category was added, with $100 each in additional weekly prizes. Among other changes made in September 2025 was the roll-out of Proctor, Chess.com's "fair play" anti-cheat software. Proctor would become a requirement for all players competing in prized events. Titled Tuesday was also announced to become a qualifying pathway to the 2026 Esports World Cup, and to be partnering with chess media start-up Take Take Take.
+In 2025, the After Party and Untitled After Party were both added to the weekly roster of Tuesday events, with untitled players now also able to compete for a cash prize. Scheduled two hours after Titled Tuesday, these would be arena-style tournaments, last for two hours and feature a 3+0 game format. Their introduction aimed to provide new opportunities for untitled players and to encourage more broadcasting of Chess.com events through live-streaming platforms. An additional $1,500 was made available for 7 titled players and streamers, $500 for the top 3 untitled players (streaming being a pre-requisite) and $100 for the "Top Woman". This increase in funding brought the weekly prize total for all Tuesday events to $5,000.
+
+
+=== Other recurring events ===
+Beyond Titled Tuesday, Chess.com hosts several other weekly prize events for titled and qualified players. These include Bullet Brawl, a two-hour 1+0 arena held on Saturdays; 3 0 Thursday, an 11-round 3+0 blitz Swiss tournament; and Freestyle Friday, a weekly Chess960 tournament whose leaderboard serves as a qualifier for the FIDE Freestyle Chess World Championship.
+
+
+=== Death Matches ===
+Death Matches were introduced in January 2012. They feature titled players taking part in a series of blitz games over a non-stop 3-hour period (5-minute, 3-minute and 1-minute, all with a one-second increment). There have been 38 deathmatches, participants including the grandmasters Hikaru Nakamura, Dmitry Andreikin, Maxime Vachier-Lagrave, Lê Quang Liêm, Wesley So, Fabiano Caruana, Judit Polgár and Nigel Short.
+
+
+=== Chess.com Computer Chess Championship ===
+In November 2017, Chess.com held an open tournament, called the Chess.com Computer Chess Championship (CCCC, later CCC), with the ten strongest chess engines, with $2,500 in prize money. The top-two engines competed in a "Superfinal" tournament between the two finalists – Stockfish and Houdini. In the 20-game Superfinal, Stockfish won over Houdini with a score 10.5–9.5. Five games were decisive, with 15 ending in a draw. Of the decisive games, three games were won by Stockfish, and two by Houdini.
+In August 2018, the site announced that the Chess.com Computer Chess Championship had returned, this time as a non-stop tournament for chess engines.
+
+
+=== PogChamps ===
+
+Chess.com has hosted PogChamps, an amateur online tournament featuring Twitch streamers, since 2020. The first PogChamps featured streamers including xQcOW, MoistCr1TiKaL, Ludwig Ahgren, and forsen. New participants from PogChamps 2 included itsHafu and Hafþór Júlíus Björnsson. PogChamps 3, beginning in February 2021, debuted with a wider range of Internet personalities and celebrities, with new competitors including MrBeast, Neekolul, Myth, Pokimane, actor Rainn Wilson, and rapper Logic.
+
+
+=== Coaches ===
+Chess.com provides an extensive feature for connecting with professional chess coaches. Users can search for coaches at Chess.com Coaches Club based on rating, language, and availability, and view detailed profiles that include teaching styles, experience, and rates. Coaches include José Eduardo Martínez Alcántara, Raunak Sadhwani, and Benjamin Bok.
+
+
+=== Peak ratings ===
+Online ratings on Chess.com exhibit internal disparities across different time controls. While Blitz and Rapid peak ratings are heavily dominated by established grandmasters and closely mirror over-the-board playing strength, Bullet ratings—particularly those achieved by untitled online specialists—frequently draw skepticism within the chess community. This discrepancy is largely attributed to the influence of ultra-fast variants (such as hyperbullet), heavy reliance on premoving mechanics, and specialized online habits, which can occasionally result in rating inflation or fair play controversies.
+The highest recorded peak ratings achieved on the platform across major live time controls include:

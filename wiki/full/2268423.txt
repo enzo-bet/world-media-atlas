@@ -1,0 +1,58 @@
+GIPF is an abstract strategy board game by Kris Burm, the first of seven games in his series of games called the GIPF Project.
+GIPF was recommended by Spiel des Jahres in 1998.
+
+
+== Rules ==
+
+The game board has a hexagonal shape with 4 intersection points per side and 37 intersections altogether, connected by a triangular grid. The playing area is surrounded by an array of 24 dots that are used to introduce pieces into play. 
+To start, players deploy three pieces each, alternating colors, at the corners of the playing area, and turn the board so that a corner with the player's color is closest to them. In the starting position shown here, the White player is seated at the bottom of the board while the Black player is at the top. White takes the first turn. There are 18 pieces of each color; the basic game uses 15 (or more) while the standard and tournament games use all 18 for each player.
+
+
+=== Placing and pushing ===
+In each turn, players introduce a piece onto the board from one of the surrounding dots, then push the new piece into the playing area along a line connected to the dot. When a piece is pushed onto the playing area, any pieces ahead of it are pushed ahead along the same line as well. There are several restrictions on this movement:
+
+The "push" moves pieces only one space/node at a time.
+An intermediate free space/node interrupts the "push" and any piece(s) beyond the free space/node do not move.
+The "push" cannot move a piece out of the playing area. That is, if the chosen line is already "full" and has pieces all the way to the opposite end of the playing field, then that direction is blocked and the piece cannot be pushed.
+
+
+=== Basic 4-in-a-row mechanic ===
+In the most basic form of the game, each player has a reserve inventory of 12 pieces in addition to the 3 on the board for the starting position. To extend the length of the game, each player could add one, two, or three extra pieces to their reserves; alternatively, as a handicap, the less-experienced player could be given up to three extra pieces in their reserve.
+Forming a continuous line of four pieces in the player's color results in three actions:
+
+All of the pieces (friendly and opposing) in the line contiguous with the 4-in-a-row are removed from the board.
+The friendly pieces in the contiguous line are returned to the player's reserves.
+Any opposing pieces in the contiguous line are captured and no longer available to the opposing player.
+
+When two groups of four in a row are created simultaneously:
+If the groups do not intersect, both are captured.
+If the groups do intersect, the player of that color may choose which group to take.
+If both players must take pieces, the player who placed and pushed chooses first.
+Once one player runs out of pieces in their reserve, the other player is the winner.
+
+
+=== Standard game ===
+
+The standard game follows the basic rules but includes GIPF pieces, which are each two stacked pieces. The starting position is the same, but all six pieces on the board to start are double-stacked GIPF pieces. Each player still starts with 18 basic (single) pieces, but the revised starting position with six GIPF pieces means each player's reserves start with 12 basic pieces.
+The basic pushing and 4-in-a-row mechanics remain the same, with the following exceptions:
+
+Only basic pieces can be introduced and pushed onto the board. No new GIPF pieces can be created.
+When a GIPF piece is in a line to be removed from the board, the player who is removing the line can choose whether or not to leave the GIPF piece on the board. Because the winning condition requires at least one GIPF piece of the player's color to remain on the board, it is generally advantageous to remove the opponent's GIPF pieces.
+When two 4-in-a-row groups intersect, and the GIPF piece is at the point of intersection, the player may choose to remove one or both lines. In either case, the player also may choose to keep the GIPF piece on the board or remove it with either line.
+If a GIPF piece of the player's color is returned to the reserve, it is separated and returned as two basic pieces.
+As in the basic game, exhausting the opponent's reserves is one winning condition. The other is eliminating all of the opponent's GIPF pieces.
+
+
+=== Tournaments ===
+As a suggestion, in tournament play, the following modified rules can be used:
+
+The board is started without any pieces.
+Each player's first move shall introduce and push a GIPF piece onto the board.
+An unlimited number of GIPF pieces can be introduced, if desired, on the player's second and subsequent turns. However, once a single piece has been introduced, that player may not introduce any more GIPF pieces.
+
+
+== Gameplay and strategy ==
+Players take turns pushing tokens (one player taking black, the other white) from the edge of the tri-gridded, hexagonal board, with pieces already in play pushed in front of the new placements rather than allowing more than one piece on any space.
+The game is lost if a player has no more tokens to play, and since each starts with a set number of tokens, it is clearly necessary to recycle pieces already positioned to keep playing.  This is achieved by contriving to line up four pieces of the same colour in a row on the board, at which point those tokens are returned to their owner, and any opposing tokens extending from the line of four are captured.
+Because a single player will often move several pieces and change numerous on-board relationships, it is remarkably difficult to predict the state of the board more than one turn ahead, despite GIPF being a game of perfect information.  Play tends to be highly fluid and there is no real concept of long term territorial or spatial development.
+The game can be expanded with extra pieces (available separately) called Potentials, which allow different kinds of moves to be made.  These are named for the other games in the GIPF Project, though the other games are not actually necessary in order to utilise the Potentials named after them.
