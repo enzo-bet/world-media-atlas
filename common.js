@@ -70,7 +70,7 @@
       <div><p class="kicker">${K[1]} ${esc(info.n || K[0])}</p><h2>${esc(x[0])}</h2>${x[4] ? `<div class="dabout" id="dabout"><p class="muted">Loading the Wikipedia text…</p></div>` : ""}${rows}<div class="links">${links(k, x)}</div>
       ${x[3] ? `<p class="muted" style="font-size:11.5px;margin-top:10px">${isBy(x[3]) ? `<b>Picture of the ${(BYWHO[k] || "creator").toLowerCase()}, not of this title.</b> ` : ""}Picture: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x[3].replace(/^~/, ""))}" target="_blank" rel="noopener">${esc(x[3].replace(/^~/, ""))}</a> (Wikimedia Commons, free licence)</p>` : ""}
       <p class="muted" style="font-size:11.5px">Facts from <a href="https://www.wikidata.org/wiki/Q${x[1]}" target="_blank" rel="noopener">Wikidata Q${x[1]}</a>; check the Wikipedia article for sources.</p></div></div>`;
-    m.hidden = false; document.body.classList.add("modal-open");
+    m.hidden = false; document.body.classList.add("modal-open"); window.dispatchEvent(new CustomEvent("atlas:detail", { detail: { k, x } }));
     if (window.WIKITEXT && x[4]) WIKITEXT.render(document.getElementById("dabout"), k, x[1], wikiUrl(x), x[4], () => document.querySelector("#dbody h2").textContent === x[0]);
     function close() { m.hidden = true; document.body.classList.remove("modal-open"); }
   }
